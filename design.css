@@ -206,3 +206,54 @@ body .splash-line{background:#ffffff33!important}
  .side-foot{background:#ffffff12!important;border:0!important}
 }
 @media(min-width:721px) and (max-width:1050px){.shell{grid-template-columns:230px 1fr!important}.sidebar{margin:0!important}}
+
+.company-scenario {
+  background: #f3f8fd;
+  border: 1px solid #dce8f4;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.company-scenario-head, .company-results-bar, .company-actions, .company-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.company-scenario-head, .company-results-bar { justify-content: space-between; }
+.company-scenario-head h4 { margin: 0; font-size: 13px; }
+.company-scenario-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-top: 12px;
+}
+.company-scenario-fields .field { width: 100%; min-width: 0; }
+.company-preset {
+  border: 1px solid #b9d1e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #07539a;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.company-preset[aria-pressed="true"] { background: #07539a; border-color: #07539a; color: #fff; }
+.company-hint, .company-scenario-status { margin: 9px 0 0; font-size: 12px; line-height: 1.8; }
+.company-hint { color: #52657a; }
+.company-scenario-status { color: #123d67; font-weight: 700; }
+.company-scenario-status[data-shortfall="true"] { color: #805711; }
+.company-scenario-fields .field[aria-invalid="true"] { border-color: #b83245 !important; }
+.company-filters .field { max-width: 100%; }
+.company-results-bar { margin-bottom: 10px; }
+.company-results-bar span, .company-selected-filter, .company-pagination { font-size: 12px; }
+.company-selected-filter { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#companies input[type="checkbox"] { width: 16px; height: 16px; accent-color: #07539a; vertical-align: middle; }
+#companies button:disabled { opacity: .5; cursor: default; transform: none; }
+.company-pagination { justify-content: center; margin-top: 12px; }
+#companies [hidden] { display: none; }
+@media (max-width: 480px) {
+  .company-results-bar, .company-actions { align-items: start; }
+  .company-filters .field { min-width: min(100%, 140px); }
+}

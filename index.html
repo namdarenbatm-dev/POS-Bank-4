@@ -87,7 +87,7 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 .app-brand img{display:block!important;width:210px!important;max-width:32vw!important;height:auto!important;max-height:none!important;aspect-ratio:262/192!important;object-fit:contain!important;object-position:center!important;overflow:visible!important;flex:0 0 auto!important}
 @media(max-width:720px){.app-brand img{width:clamp(126px,36vw,160px)!important;max-width:44vw!important}}
 
-</style><link rel="stylesheet" href="./design.css?v=24"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
+</style><link rel="stylesheet" href="./design.css?v=25"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
 <div class="shell"><aside class="sidebar"><div class="pb-brand"><img src="./logo-tosan-white.png?v=23" alt="توسن تکنو"><div><b>بانک هدایت تراکنش ایران</b><small>TOSAN TECHNO</small></div></div><div class="nav-label">مرکز تصمیم‌گیری</div><nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>داشبورد مدیریتی</button>
 <button data-page="geo"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>هوش جغرافیایی</button>
@@ -103,7 +103,86 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 <div class="grid two"><div class="card"><div class="card-head"><h3>تمرکز فروش در استان‌های برتر</h3><span>مجموع فروش ثبت‌شده</span></div><div class="chartbox"><canvas id="provinceChart"></canvas></div></div><div class="card"><div class="card-head"><h3>ترکیب وضعیت تماس</h3><span>تعداد رکورد</span></div><div class="chartbox"><canvas id="statusChart"></canvas></div></div></div>
 <div class="grid two"><div class="card"><div class="card-head"><h3>پراکندگی جغرافیایی شرکت‌ها</h3><span>نمایش سطح استان</span></div><div id="miniMap" style="height:260px;border-radius:12px"></div></div><div class="card"><div class="card-head"><h3>شاخص‌های تصمیم‌ساز</h3><span>بر اساس داده فعلی</span></div><div class="chartbox"><canvas id="qualityChart"></canvas></div></div></div></section>
 <section id="geo" class="page"><div class="card"><div class="card-head"><h3>نقشه هوشمند شبکه در ایران</h3><span>نقاط شهرها؛ نه مختصات دقیق شرکت</span></div><div class="toolbar"><select id="geoProvince" class="field"><option value="">همه استان‌ها</option></select><select id="geoMetric" class="field"><option value="sales">رتبه‌بندی بر اساس فروش</option><option value="count">تعداد شرکت‌ها</option><option value="positive">شرکت‌های دارای فروش مثبت</option></select><button class="btn secondary" id="locateMe">◎ موقعیت من (GPS)</button></div><div id="iranMap"></div><div class="map-legend"><span><i class="dot"></i>تراکم/فروش بیشتر</span><span>موقعیت GPS فقط با اجازه مرورگر فعال می‌شود.</span></div></div><div class="card" style="margin-top:15px"><div class="card-head"><h3>رتبه‌بندی استان‌ها و شهرها</h3><span>قابل مرتب‌سازی و فیلتر</span></div><div class="table-wrap"><table><thead><tr><th>استان</th><th>شهر</th><th>تعداد رکورد</th><th>مجموع فروش</th><th>فروش مثبت</th><th>میانگین فروش</th></tr></thead><tbody id="geoRows"></tbody></table></div></div></section>
-<section id="companies" class="page"><div class="notice">فروش این بانک، تعداد دستگاه کارتخوان فروخته‌شده در ماه است. امتیاز اولویت پیگیری، شاخص عملیاتی است و پیش‌بینی قطعی ظرفیت خرید نیست.</div><div class="card"><div class="card-head"><h3>موتور جست‌وجو و انتخاب شرکت</h3><span id="companyCount">۰ نتیجه</span></div><div class="toolbar"><input id="companySearch" class="field searchwide" placeholder="نام شرکت، مدیرعامل یا شماره تماس"><select id="provinceFilter" class="field"><option value="">همه استان‌ها</option></select><select id="cityFilter" class="field"><option value="">همه شهرها</option></select><select id="statusFilter" class="field"><option value="">همه وضعیت‌ها</option></select><select id="salesBand" class="field"><option value="">همه سطوح فروش ماهانه</option><option value="0">بدون فروش</option><option value="1">۱ تا ۴۹ دستگاه</option><option value="50">۵۰ تا ۱۹۹ دستگاه</option><option value="200">۲۰۰ تا ۴۹۹ دستگاه</option><option value="500">۵۰۰ تا ۹۹۹ دستگاه</option><option value="1000">۱۰۰۰ دستگاه و بیشتر</option></select><input id="minSales" type="number" min="0" class="field" placeholder="حداقل فروش ماهانه"><input id="maxSales" type="number" min="0" class="field" placeholder="حداکثر فروش ماهانه"><select id="sortFilter" class="field"><option value="sales">بیشترین فروش ماهانه</option><option value="score">بالاترین اولویت پیگیری</option><option value="name">نام شرکت</option></select><button class="btn secondary" id="exportCompanies">خروجی CSV</button></div><div class="table-wrap"><table><thead><tr><th>شرکت</th><th>مدیرعامل</th><th>شماره تماس</th><th>استان</th><th>شهر</th><th>وضعیت تماس</th><th>فروش ماهانه (دستگاه)</th><th>اولویت</th></tr></thead><tbody id="companyRows"></tbody></table></div></div></section>
+<section id="companies" class="page">
+  <div class="card">
+    <div class="card-head"><h3>موتور جست‌وجو و انتخاب شرکت</h3><span id="companyCount" aria-live="polite"></span></div>
+
+    <div class="company-scenario" aria-labelledby="scenarioTitle">
+      <div class="company-scenario-head">
+        <h4 id="scenarioTitle">سناریوی انتخاب نمایندگان</h4>
+        <div class="company-actions">
+          <button type="button" class="company-preset" id="presetCities" aria-pressed="false">۵۰۰ شهر یکتا</button>
+          <button type="button" class="company-preset" id="presetProvinces" aria-pressed="false">۱۰ استان یکتا</button>
+        </div>
+      </div>
+      <div class="company-scenario-fields">
+        <label class="field-wrap">روش انتخاب
+          <select id="companyScope" class="field">
+            <option value="browse">همه نتایج جست‌وجو</option>
+            <option value="ranked">شرکت‌های برتر بدون محدودیت جغرافیایی</option>
+            <option value="city">یک شرکت از هر شهر</option>
+            <option value="province">یک شرکت از هر استان</option>
+          </select>
+        </label>
+        <label class="field-wrap" id="companyLimitField" hidden>تعداد درخواستی
+          <input id="companyLimit" class="field" type="text" inputmode="numeric" value="۵۰۰" aria-describedby="companyScenarioStatus">
+        </label>
+        <label class="field-wrap" id="companyMetricField" hidden>معیار انتخاب
+          <select id="companyMetric" class="field">
+            <option value="capacity">ظرفیت خرید ثبت‌شده</option>
+            <option value="sales">فروش ماهانه کارت‌خوان</option>
+          </select>
+        </label>
+      </div>
+      <p class="company-hint" id="companyScenarioHint" hidden></p>
+      <p class="company-scenario-status" id="companyScenarioStatus" role="status" hidden></p>
+    </div>
+
+    <div class="toolbar company-filters" aria-label="فیلترهای شرکت‌ها">
+      <input id="companySearch" class="field searchwide" aria-label="جست‌وجوی شرکت" placeholder="نام شرکت، مدیرعامل یا شماره تماس">
+      <select id="provinceFilter" class="field" aria-label="استان"><option value="">همه استان‌ها</option></select>
+      <select id="cityFilter" class="field" aria-label="شهر"><option value="">همه شهرها</option></select>
+      <select id="statusFilter" class="field" aria-label="وضعیت تماس"><option value="">همه وضعیت‌ها</option></select>
+      <select id="salesBand" class="field" aria-label="بازه فروش ماهانه">
+        <option value="">همه سطوح فروش ماهانه</option><option value="0">بدون فروش</option><option value="1">۱ تا ۴۹ دستگاه</option>
+        <option value="50">۵۰ تا ۱۹۹ دستگاه</option><option value="200">۲۰۰ تا ۴۹۹ دستگاه</option>
+        <option value="500">۵۰۰ تا ۹۹۹ دستگاه</option><option value="1000">۱۰۰۰ دستگاه و بیشتر</option>
+      </select>
+      <input id="minSales" type="number" min="0" class="field" aria-label="حداقل فروش ماهانه" placeholder="حداقل فروش ماهانه">
+      <input id="maxSales" type="number" min="0" class="field" aria-label="حداکثر فروش ماهانه" placeholder="حداکثر فروش ماهانه">
+      <select id="sortFilter" class="field" aria-label="مرتب‌سازی">
+        <option value="sales">بیشترین فروش ماهانه</option><option value="score">بالاترین اولویت پیگیری</option><option value="name">نام شرکت</option>
+      </select>
+    </div>
+
+    <div class="company-results-bar">
+      <div class="company-actions">
+        <button type="button" class="btn ghost" id="toggleCompanySelection">انتخاب همه نتایج</button>
+        <label class="company-selected-filter"><input type="checkbox" id="onlySelectedCompanies"> فقط منتخب‌ها</label>
+        <span id="companySelectedCount" class="muted" aria-live="polite"></span>
+      </div>
+      <div class="company-actions">
+        <button type="button" class="btn secondary" id="exportCompanies">CSV نتایج</button>
+        <button type="button" class="btn" id="exportSelectedCompanies">CSV منتخب‌ها</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th scope="col">انتخاب</th><th scope="col">شرکت</th><th scope="col">مدیرعامل</th><th scope="col">شماره تماس</th>
+          <th scope="col">استان</th><th scope="col">شهر</th><th scope="col">وضعیت تماس</th><th scope="col">فروش ماهانه (دستگاه)</th>
+          <th scope="col" id="companyCapacityColumn" hidden>ظرفیت خرید</th><th scope="col">اولویت</th>
+        </tr></thead>
+        <tbody id="companyRows"></tbody>
+      </table>
+    </div>
+    <div id="companyPagination" class="company-pagination" hidden>
+      <button type="button" class="btn ghost" id="companiesPrevious">صفحه قبل</button>
+      <span id="companyPageInfo" aria-live="polite"></span>
+      <button type="button" class="btn ghost" id="companiesNext">صفحه بعد</button>
+    </div>
+  </div>
+</section>
 <section id="opportunities" class="page"><div class="grid kpis"><div class="card"><div class="kpi-top">بدون فروش <span class="kpi-icon">◌</span></div><div class="kpi-value" id="zeroSales">۱٬۵۹۴</div><div class="kpi-note">فرصت بالقوه برای بررسی و پیگیری</div></div><div class="card"><div class="kpi-top">نام شرکت ناقص <span class="kpi-icon">!</span></div><div class="kpi-value">۱٬۴۸۹</div><div class="kpi-note">۵۰٫۱٪ از رکوردها</div></div><div class="card"><div class="kpi-top">استان/شهر ناقص <span class="kpi-icon">⌖</span></div><div class="kpi-value">۱٬۰۸۰</div><div class="kpi-note">رکورد فاقد استان</div></div><div class="card"><div class="kpi-top">تمرکز فروش ۵ استان اول <span class="kpi-icon">▥</span></div><div class="kpi-value">۷۲٪</div><div class="kpi-note">از فروش رکوردهای دارای استان</div></div></div><div class="card"><div class="card-head"><h3>شرکت‌های نیازمند اقدام</h3><span>فیلتر بر اساس وضعیت و فروش</span></div><div class="toolbar"><select id="oppType" class="field"><option value="zero">بدون فروش</option><option value="missing">اطلاعات ناقص</option><option value="positive">دارای فروش</option></select><input id="oppSearch" class="field searchwide" placeholder="جست‌وجوی نام یا شماره تماس"></div><div class="table-wrap"><table><thead><tr><th>نام شرکت</th><th>شماره تماس</th><th>استان</th><th>شهر</th><th>وضعیت تماس</th><th>فروش ماهانه (دستگاه)</th><th>اقدام پیشنهادی</th></tr></thead><tbody id="oppRows"></tbody></table></div></div></section>
 <section id="phonebook" class="page"><div class="card"><div class="card-head"><h3>دفترچه تلفن شبکه</h3><span>جست‌وجوی سریع شماره‌ها و اشخاص</span></div><div class="toolbar"><input id="phoneSearch" class="field searchwide" placeholder="جست‌وجو با نام شرکت، مدیرعامل، شماره تماس، شهر یا استان"></div><div class="phone-layout"><div class="card contact-list" id="contactList" style="padding:0"></div><div class="card profile" id="contactProfile"><div class="empty">برای مشاهده شناسنامه مخاطب، یک رکورد را انتخاب کنید.</div></div></div></div></section>
 <section id="sms" class="page">
@@ -145,14 +224,225 @@ const coords={'تهران':[35.6892,51.3890],'اصفهان':[32.6546,51.6680],'�
 const seedStatus=[['اوکی',1412,233759],['تغییر شغل',383,20],['تکراری',278,28220],['ج ن',253,0],['خاموش',146,0],['مسدود',142,0],['عدم تمایل',88,3608],['عدم دسترسی',57,0],['فعالیت ندارند',50,5],['psp',30,0],['تولید کننده',28,15000],['درحال مکالمه',26,0]];
 function chart(id,type,labels,datasets,opts={}){if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,{type,data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Vazirmatn',size:10},usePointStyle:true,boxWidth:8}}},scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{font:{family:'Vazirmatn',size:9}}},y:{grid:{color:'#edf1f5'},ticks:{font:{family:'Vazirmatn',size:9}}}},...opts}})}
 function initCharts(){chart('provinceChart','bar',seedProv.slice(0,6).map(x=>x[0]),[{label:'مجموع فروش',data:seedProv.slice(0,6).map(x=>x[1]),backgroundColor:'#0b73c9',borderRadius:6}]);chart('statusChart','doughnut',seedStatus.slice(0,7).map(x=>x[0]),[{data:seedStatus.slice(0,7).map(x=>x[1]),backgroundColor:['#0b73c9','#20b7d6','#16a477','#f59e0b','#e45b68','#748da8','#9b8bd5'],borderWidth:0}]);chart('qualityChart','bar',['نام شرکت','استان','شهر','وضعیت تماس'],[{label:'درصد تکمیل',data:[49.9,63.6,60.9,97.4],backgroundColor:'#20a7c8',borderRadius:5}]);chart('completenessChart','bar',['نام شرکت','مدیرعامل','استان','شهر','شماره تماس'],[{label:'درصد تکمیل',data:[49.9,66.4,63.6,60.9,100],backgroundColor:'#0b73c9',borderRadius:5}])}
-function getv(r,...keys){for(const k of keys)if(r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!=='')return r[k];return ''}
-function norm(r){const vals=Object.values(r);return {company:getv(r,'نام شرکت','نام شرکت '),ceo:getv(r,'نام مدیرعامل','مدیرعامل'),phone:String(getv(r,'شماره تماس','تلفن','موبایل')),province:getv(r,'استان'),city:getv(r,'شهر'),status:getv(r,'نتیجه تماس','وضعیت تماس'),sales:Number(String(getv(r,'کل فروش','فروش')).replace(/,/g,''))||0}}
+function asciiDigits(value) {
+  return String(value ?? '').replace(/[۰-۹٠-٩]/g, digit => '۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.indexOf(digit) % 10);
+}
+
+function normalizedText(value) {
+  return asciiDigits(value).normalize('NFKC').toLowerCase()
+    .replace(/ك/g, 'ک').replace(/[يى]/g, 'ی')
+    .replace(/[\u200c\u200d\s]+/gu, ' ').trim();
+}
+
+function numberFromBank(value) {
+  const text = asciiDigits(value).trim().replace(/[\s,٬]/gu, '').replace(/٫/g, '.');
+  if (!/^-?\d+(\.\d+)?$/.test(text)) return null;
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+function norm(row) {
+  const fields = new Map(Object.entries(row)
+    .filter(([, value]) => value != null && String(value).trim() !== '')
+    .map(([name, value]) => [normalizedText(name), String(value).trim()]));
+  const get = (...names) => names.map(name => fields.get(name)).find(Boolean) ?? '';
+  const capacity = numberFromBank(get('ظرفیت خرید', 'ظرفیت خرید ماهانه', 'ظرفیت خرید (دستگاه)', 'ظرفیت خرید ماهانه (دستگاه)'));
+  return {
+    company: get('نام شرکت'),
+    ceo: get('نام مدیرعامل', 'مدیرعامل'),
+    phone: get('شماره تماس', 'تلفن', 'موبایل'),
+    province: get('استان'),
+    city: get('شهر'),
+    status: get('نتیجه تماس', 'وضعیت تماس'),
+    sales: numberFromBank(get('کل فروش', 'فروش', 'فروش ماهانه', 'فروش ماهانه (دستگاه)')) ?? 0,
+    capacity: capacity !== null && capacity >= 0 ? capacity : null
+  };
+}
+
+function locationKey(value, prefix = '') {
+  const key = normalizedText(value).replace(prefix, '').replace(/\s/g, '');
+  return ['', '-', '—', '0', 'نامشخص', 'ندارد', 'ثبتنشده', 'null', 'n/a'].includes(key) ? '' : key;
+}
+
+function companyMatches() {
+  const value = id => document.getElementById(id).value;
+  const query = normalizedText(value('companySearch') || value('globalSearch'));
+  const province = value('provinceFilter');
+  const city = value('cityFilter');
+  const provinceKey = locationKey(province, /^استان /u);
+  const cityKey = locationKey(city);
+  const status = value('statusFilter');
+  const band = value('salesBand');
+  const min = numberFromBank(value('minSales'));
+  const max = numberFromBank(value('maxSales'));
+  return records.filter(row =>
+    (!query || normalizedText([row.company, row.ceo, row.phone, row.city, row.province].join(' ')).includes(query)) &&
+    (!province || (provinceKey ? locationKey(row.province, /^استان /u) === provinceKey : row.province === province)) &&
+    (!city || (cityKey ? locationKey(row.city) === cityKey : row.city === city)) &&
+    (!status || row.status === status) &&
+    bandOK(row.sales, band) &&
+    (min === null || row.sales >= min) &&
+    (max === null || row.sales <= max)
+  );
+}
+
+function rankScenario(matches, scope, metric) {
+  const ranked = matches.filter(row => normalizedText(row.company) && row[metric] !== null)
+    .sort((a, b) => b[metric] - a[metric]);
+  if (scope === 'ranked') return ranked;
+  const visited = new Set();
+  return ranked.filter(row => {
+    const province = locationKey(row.province, /^استان /u);
+    const city = locationKey(row.city);
+    if (!province || (scope === 'city' && !city)) return false;
+    const key = scope === 'province' ? province : JSON.stringify([province, city]);
+    if (visited.has(key)) return false;
+    visited.add(key);
+    return true;
+  });
+}
+
+const companiesPerPage = 50;
+const selectedCompanies = new Set();
+let companyResults = [];
+let companyPage = 0;
+let hasPurchaseCapacity = false;
+
+function renderCompanies() {
+  const scope = document.getElementById('companyScope').value;
+  const isScenario = scope !== 'browse';
+  const limitInput = document.getElementById('companyLimit');
+  const limitText = asciiDigits(limitInput.value).trim();
+  const limit = Number(limitText.replace(/[,٬]/g, ''));
+  const validLimit = /^(\d+|\d{1,3}([,٬]\d{3})+)$/.test(limitText) && Number.isSafeInteger(limit) && limit > 0;
+  const metric = document.getElementById('companyMetric').value;
+  const matches = companyMatches();
+
+  document.getElementById('companyLimitField').hidden = !isScenario;
+  document.getElementById('companyMetricField').hidden = !isScenario;
+  document.getElementById('sortFilter').hidden = isScenario;
+  document.getElementById('companyCapacityColumn').hidden = !hasPurchaseCapacity;
+  limitInput.setAttribute('aria-invalid', String(isScenario && !validLimit));
+  document.getElementById('presetCities').setAttribute('aria-pressed', String(scope === 'city' && validLimit && limit === 500));
+  document.getElementById('presetProvinces').setAttribute('aria-pressed', String(scope === 'province' && validLimit && limit === 10));
+
+  const hint = document.getElementById('companyScenarioHint');
+  const status = document.getElementById('companyScenarioStatus');
+  hint.hidden = status.hidden = !isScenario;
+  if (isScenario) {
+    const available = rankScenario(matches, scope, metric);
+    companyResults = validLimit ? available.slice(0, limit) : [];
+    const metricHint = hasPurchaseCapacity ? '' : 'ستون ظرفیت خرید عددی در داده‌های فعلی موجود نیست. معیار رتبه‌بندی فروش ماهانه است. ';
+    const cityHint = scope === 'city' ? 'شهرهای هم‌نام در استان‌های متفاوت جدا حساب می‌شوند. ' : '';
+    const eligibility = scope === 'city' ? 'نام شرکت، شهر و استان' : scope === 'province' ? 'نام شرکت و استان' : 'نام شرکت';
+    const capacityHint = metric === 'capacity' ? ' و ظرفیت خرید عددی' : '';
+    hint.textContent = metricHint + cityHint + 'شرایط ورود به نتیجه: ' + eligibility + capacityHint + '.';
+    status.dataset.shortfall = String(validLimit && available.length < limit);
+    status.textContent = !validLimit
+      ? 'تعداد درخواستی باید یک عدد صحیح بزرگ‌تر از صفر باشد.'
+      : fmt(companyResults.length) + ' شرکت از ' + fmt(limit) + ' درخواستی · ' + fmt(available.length) + ' مورد قابل انتخاب با فیلترهای فعلی';
+  } else {
+    const sort = document.getElementById('sortFilter').value;
+    const compare = sort === 'name' ? (a, b) => a.company.localeCompare(b.company, 'fa')
+      : sort === 'score' ? (a, b) => score(b) - score(a) : (a, b) => b.sales - a.sales;
+    companyResults = matches.sort(compare);
+  }
+
+  document.getElementById('companyCount').textContent = fmt(companyResults.length) + ' نتیجه';
+  companyPage = 0;
+  renderCompanyTable();
+}
+
+function updateCompanyActions() {
+  const selected = companyResults.filter(row => selectedCompanies.has(row));
+  const allSelected = selected.length > 0 && selected.length === companyResults.length;
+  const toggle = document.getElementById('toggleCompanySelection');
+  const onlySelected = document.getElementById('onlySelectedCompanies');
+  document.getElementById('companySelectedCount').textContent = fmt(selected.length) + ' منتخب در نتایج';
+  toggle.disabled = companyResults.length === 0;
+  toggle.textContent = allSelected ? 'لغو انتخاب همه نتایج' : 'انتخاب همه نتایج';
+  onlySelected.disabled = selected.length === 0;
+  if (onlySelected.disabled) onlySelected.checked = false;
+  document.getElementById('exportCompanies').disabled = companyResults.length === 0;
+  document.getElementById('exportSelectedCompanies').disabled = selected.length === 0;
+  return onlySelected.checked ? selected : companyResults;
+}
+
+function renderCompanyTable() {
+  const visible = updateCompanyActions();
+  const pages = Math.ceil(visible.length / companiesPerPage);
+  companyPage = Math.max(0, Math.min(companyPage, pages - 1));
+  const start = companyPage * companiesPerPage;
+  const pageRows = visible.slice(start, start + companiesPerPage);
+  const empty = records.length ? 'شرکتی مطابق جست‌وجو و شرایط انتخاب یافت نشد.' : 'برای جست‌وجوی شرکت‌ها، فایل اکسل یا CSV بانک را وارد کنید.';
+  const tbody = document.getElementById('companyRows');
+  tbody.innerHTML = pageRows.map(row => {
+    const name = esc(row.company || 'نامشخص');
+    const capacity = hasPurchaseCapacity ? '<td>' + (row.capacity === null ? '—' : fmt(row.capacity)) + '</td>' : '';
+    return '<tr><td><input type="checkbox" aria-label="انتخاب ' + name + '"' + (selectedCompanies.has(row) ? ' checked' : '') + '></td>' +
+      '<td><b>' + name + '</b></td><td>' + esc(row.ceo || '—') + '</td><td dir="ltr">' + esc(row.phone) + '</td>' +
+      '<td>' + esc(row.province || '—') + '</td><td>' + esc(row.city || '—') + '</td><td>' + esc(row.status || '—') + '</td>' +
+      '<td>' + fmt(row.sales) + '</td>' + capacity + '<td><span class="pill">' + fmt(score(row)) + '</span></td></tr>';
+  }).join('') || '<tr><td colspan="' + (hasPurchaseCapacity ? 10 : 9) + '" class="empty">' + empty + '</td></tr>';
+  tbody.querySelectorAll('input').forEach((checkbox, index) => {
+    checkbox.onchange = () => {
+      if (checkbox.checked) selectedCompanies.add(pageRows[index]);
+      else selectedCompanies.delete(pageRows[index]);
+      if (document.getElementById('onlySelectedCompanies').checked) renderCompanyTable();
+      else updateCompanyActions();
+    };
+  });
+
+  document.getElementById('companyPagination').hidden = pages <= 1;
+  document.getElementById('companiesPrevious').disabled = companyPage === 0;
+  document.getElementById('companiesNext').disabled = companyPage >= pages - 1;
+  document.getElementById('companyPageInfo').textContent = 'صفحه ' + fmt(companyPage + 1) + ' از ' + fmt(pages);
+}
+
+function exportCompanies(onlySelected) {
+  const results = onlySelected ? companyResults.filter(row => selectedCompanies.has(row)) : companyResults;
+  if (!results.length) return;
+  const headers = ['نام شرکت', 'نام مدیرعامل', 'شماره تماس', 'استان', 'شهر', 'نتیجه تماس', 'فروش ماهانه (دستگاه)'];
+  if (hasPurchaseCapacity) headers.push('ظرفیت خرید');
+  headers.push('امتیاز اولویت');
+  const rows = results.map(row => {
+    const values = [row.company, row.ceo, row.phone, row.province, row.city, row.status, row.sales];
+    if (hasPurchaseCapacity) values.push(row.capacity);
+    return [...values, score(row)];
+  });
+  const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(value => {
+    const text = String(value ?? '');
+    const safeText = typeof value === 'string' && /^[\s\uFEFF]*[=+\-@]/.test(text) ? "'" + text : text;
+    return '"' + safeText.replace(/"/g, '""') + '"';
+  }).join(',')).join('\r\n');
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  link.href = url;
+  link.download = (onlySelected ? 'tosan-selected-companies-' : 'tosan-target-companies-') + document.getElementById('companyScope').value + '.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function setCompanyScenario(scope, limit) {
+  document.getElementById('companyScope').value = scope;
+  document.getElementById('companyLimit').value = fmt(limit);
+  document.getElementById('onlySelectedCompanies').checked = false;
+  renderCompanies();
+}
+
+function refreshCompanyBank() {
+  selectedCompanies.clear();
+  hasPurchaseCapacity = records.some(row => row.capacity !== null);
+  const capacityOption = document.querySelector('#companyMetric option[value="capacity"]');
+  capacityOption.disabled = !hasPurchaseCapacity;
+  document.getElementById('companyMetric').value = hasPurchaseCapacity ? 'capacity' : 'sales';
+  renderCompanies();
+}
+
 function score(r){return Math.max(0,Math.min(100,Math.round((Math.log1p(r.sales)/Math.log1p(16000))*60+(r.status==='اوکی'?20:0)+(r.company?10:0)+(r.phone?5:0)+(r.province&&r.city?5:0))))}
 function bandOK(v,b){v=Number(v)||0;return !b||(b==='0'?v===0:b==='1'?v>=1&&v<=49:b==='50'?v>=50&&v<=199:b==='200'?v>=200&&v<=499:b==='500'?v>=500&&v<=999:v>=1000)}
-function exportCompanies(){let q=document.getElementById('companySearch').value.toLowerCase(),p=document.getElementById('provinceFilter').value,c=document.getElementById('cityFilter').value,s=document.getElementById('statusFilter').value,b=document.getElementById('salesBand').value,min=document.getElementById('minSales').value,max=document.getElementById('maxSales').value;let a=records.filter(r=>(!q||[r.company,r.ceo,r.phone,r.city,r.province].join(' ').toLowerCase().includes(q))&&(!p||r.province===p)&&(!c||r.city===c)&&(!s||r.status===s)&&bandOK(r.sales,b)&&(min===''||r.sales>=+min)&&(max===''||r.sales<=+max));let rows=[['نام شرکت','نام مدیرعامل','شماره تماس','استان','شهر','نتیجه تماس','فروش ماهانه (دستگاه)','امتیاز اولویت'],...a.map(r=>[r.company,r.ceo,r.phone,r.province,r.city,r.status,r.sales,score(r)])];let csv='\\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='tosan-target-companies.csv';link.click();URL.revokeObjectURL(link.href)}
 function provinces(){return [...new Set(records.map(r=>r.province).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa'))}
 function fillSelect(id,items){const el=document.getElementById(id);if(!el)return;const first=el.options[0].outerHTML;el.innerHTML=first+items.map(v=>'<option>'+esc(v)+'</option>').join('')}
-function renderCompanies(){const q=(document.getElementById('companySearch').value||document.getElementById('globalSearch').value).toLowerCase();const p=document.getElementById('provinceFilter').value,c=document.getElementById('cityFilter').value,s=document.getElementById('statusFilter').value,sort=document.getElementById('sortFilter').value,b=document.getElementById('salesBand')?.value||'',min=document.getElementById('minSales')?.value??'',max=document.getElementById('maxSales')?.value??'';let arr=records.filter(r=>(!q||[r.company,r.ceo,r.phone,r.city,r.province].join(' ').toLowerCase().includes(q))&&(!p||r.province===p)&&(!c||r.city===c)&&(!s||r.status===s)&&bandOK(r.sales,b)&&(min===''||r.sales>=+min)&&(max===''||r.sales<=+max));arr.sort((a,b)=>sort==='name'?a.company.localeCompare(b.company,'fa'):sort==='score'?score(b)-score(a):b.sales-a.sales);document.getElementById('companyCount').textContent=fmt(arr.length)+' نتیجه';document.getElementById('companyRows').innerHTML=arr.slice(0,300).map(r=>'<tr><td><b>'+esc(r.company||'نامشخص')+'</b></td><td>'+esc(r.ceo||'—')+'</td><td dir="ltr">'+esc(r.phone)+'</td><td>'+esc(r.province||'—')+'</td><td>'+esc(r.city||'—')+'</td><td>'+esc(r.status||'—')+'</td><td>'+fmt(r.sales)+'</td><td><span class="pill">'+fmt(score(r))+'</span></td></tr>').join('')||'<tr><td colspan="8" class="empty">رکوردی یافت نشد. برای مشاهده جزئیات، فایل اکسل را وارد کنید.</td></tr>'}
 function renderGeo(){if(!records.length)return;let agg={};records.forEach(r=>{let k=r.province+'|'+r.city;if(!r.province&&!r.city)return;agg[k]??={p:r.province,c:r.city,n:0,s:0,pos:0};agg[k].n++;agg[k].s+=r.sales;if(r.sales>0)agg[k].pos++});let a=Object.values(agg).sort((x,y)=>y.s-x.s);document.getElementById('geoRows').innerHTML=a.slice(0,150).map(x=>'<tr><td>'+esc(x.p||'—')+'</td><td>'+esc(x.c||'—')+'</td><td>'+fmt(x.n)+'</td><td>'+fmt(x.s)+'</td><td>'+fmt(x.pos)+'</td><td>'+fmt(x.s/x.n)+'</td></tr>').join('')}
 function renderOpportunities(){let t=document.getElementById('oppType').value,q=document.getElementById('oppSearch').value.toLowerCase();let a=records.filter(r=>(t==='zero'?r.sales===0:t==='positive'?r.sales>0:!r.company||!r.province||!r.city)&&(!q||[r.company,r.phone,r.city,r.province].join(' ').toLowerCase().includes(q)));document.getElementById('oppRows').innerHTML=a.slice(0,250).map(r=>'<tr><td>'+esc(r.company||'نامشخص')+'</td><td dir="ltr">'+esc(r.phone)+'</td><td>'+esc(r.province||'—')+'</td><td>'+esc(r.city||'—')+'</td><td>'+esc(r.status||'—')+'</td><td>'+fmt(r.sales)+'</td><td><span class="pill orange">'+(t==='zero'?'تماس و ارزیابی ظرفیت':t==='missing'?'تکمیل اطلاعات':'بررسی تداوم خرید')+'</span></td></tr>').join('')||'<tr><td colspan="7" class="empty">موردی یافت نشد.</td></tr>'}
 function phoneHref(value){let n=String(value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));n=n.replace(/[^0-9+]/g,'');if(n.includes('+'))n=(n.startsWith('+')?'+':'')+n.replace(/\+/g,'');return n}
@@ -161,8 +451,8 @@ function renderPhonebook(){let q=document.getElementById('phoneSearch').value.to
 function drawMap(containerId,targetMap,province=''){if(!window.L||!document.getElementById(containerId))return targetMap;if(targetMap){targetMap.remove();targetMap=null}targetMap=L.map(containerId).setView([32.2,53.7],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(targetMap);let agg={};if(records.length){records.forEach(r=>{if(province&&r.province!==province)return;let city=r.city||r.province,known=coords[city],co=known||provCoords[r.province],label=known?city:(r.province||city);if(!co)return;let k=label+'|'+co.join(',');agg[k]??={city:label,co,n:0,s:0};agg[k].n++;agg[k].s+=r.sales})}else{seedProv.forEach(x=>{if(!province||province===x[0])agg[x[0]+'|'+x[4]+','+x[5]]={city:x[0],co:[x[4],x[5]],n:x[2],s:x[1]}})}Object.values(agg).forEach(x=>L.circleMarker(x.co,{radius:Math.max(6,Math.min(20,5+Math.sqrt(x.n))),color:'#07539a',fillColor:'#20b7d6',fillOpacity:.78,weight:1.5}).addTo(targetMap).bindPopup('<b>'+esc(x.city)+'</b><br>رکورد: '+fmt(x.n)+'<br>فروش ماهانه: '+fmt(x.s)+' دستگاه'));setTimeout(()=>targetMap.invalidateSize(),250);return targetMap}
 function updateMap(){map=drawMap('iranMap',map,document.getElementById('geoProvince')?.value||'')}
 function updateMiniMap(){miniMap=drawMap('miniMap',miniMap,'')}
-function loadRows(rows){records=rows.map(norm);try{localStorage.setItem('tosan-techno-rows',JSON.stringify(rows))}catch(e){}document.getElementById('kRows').textContent=fmt(records.length);document.getElementById('kSales').textContent=fmt(records.reduce((s,r)=>s+r.sales,0));document.getElementById('kActive').textContent=fmt(records.filter(r=>r.sales>0).length);document.getElementById('kProvinces').textContent=fmt(provinces().length);document.getElementById('zeroSales').textContent=fmt(records.filter(r=>r.sales===0).length);fillSelect('provinceFilter',provinces());fillSelect('geoProvince',provinces());fillSelect('statusFilter',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('smsProvince',provinces());fillSelect('smsStatus',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('cityFilter',[...new Set(records.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')));document.getElementById('importMsg').textContent='بارگذاری موفق: '+fmt(records.length)+' ردیف';renderCompanies();renderGeo();renderOpportunities();renderPhonebook();renderSmsAudience();updateMap();updateMiniMap()}
-async function importFile(file){try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{defval:''});if(!rows.length)throw Error('فایل خالی است');loadRows(rows)}catch(e){alert('خطا در خواندن فایل: '+e.message)}}
+function loadRows(rows){records=rows.map(norm);try{localStorage.setItem('tosan-techno-rows',JSON.stringify(rows))}catch(e){}document.getElementById('kRows').textContent=fmt(records.length);document.getElementById('kSales').textContent=fmt(records.reduce((s,r)=>s+r.sales,0));document.getElementById('kActive').textContent=fmt(records.filter(r=>r.sales>0).length);document.getElementById('kProvinces').textContent=fmt(provinces().length);document.getElementById('zeroSales').textContent=fmt(records.filter(r=>r.sales===0).length);fillSelect('provinceFilter',provinces());fillSelect('geoProvince',provinces());fillSelect('statusFilter',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('smsProvince',provinces());fillSelect('smsStatus',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('cityFilter',[...new Set(records.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')));document.getElementById('importMsg').textContent='بارگذاری موفق: '+fmt(records.length)+' ردیف';refreshCompanyBank();renderGeo();renderOpportunities();renderPhonebook();renderSmsAudience();updateMap();updateMiniMap()}
+async function importFile(file){try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array',raw:true});const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{defval:''});if(!rows.length)throw Error('فایل خالی است');loadRows(rows)}catch(e){alert('خطا در خواندن فایل: '+e.message)}}
 function activatePage(page){
  const target=document.getElementById(page);if(!target)return;
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
@@ -175,7 +465,37 @@ function activatePage(page){
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activatePage(b.dataset.page));
 document.getElementById('smsQuickOpen').onclick=()=>activatePage('sms');
 document.getElementById('importTop').onclick=document.getElementById('importMain').onclick=()=>document.getElementById('fileInput').click();document.getElementById('fileInput').onchange=e=>e.target.files[0]&&importFile(e.target.files[0]);
-['companySearch','provinceFilter','cityFilter','statusFilter','sortFilter','globalSearch','salesBand','minSales','maxSales'].forEach(id=>document.getElementById(id).addEventListener('input',renderCompanies));['oppType','oppSearch'].forEach(id=>document.getElementById(id).addEventListener('input',renderOpportunities));document.getElementById('phoneSearch').oninput=renderPhonebook;['smsProvince','smsSegment','smsStatus','smsBatchSize'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{smsBatchOffset=0;renderSmsAudience()}));document.getElementById('smsMessage').addEventListener('input',e=>{let n=e.target.value.length;document.getElementById('smsCharCount').textContent=fmt(n)+' کاراکتر';document.getElementById('smsParts').textContent=fmt(Math.max(1,Math.ceil(n/(/[\u0000-\u007f]/.test(e.target.value)?160:70))))+' بخش پیامک تقریبی'});['smsProvince','smsSegment','smsStatus','smsBatchSize'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{smsBatchOffset=0;renderSmsAudience()}));document.getElementById('smsOpen').onclick=openSmsBatch;document.getElementById('smsCopyPhones').onclick=copySmsBatchPhones;document.getElementById('smsNext').onclick=()=>{smsBatchOffset++;renderSmsAudience()};document.getElementById('smsReset').onclick=()=>{smsBatchOffset=0;renderSmsAudience()};document.getElementById('geoProvince').onchange=updateMap;document.getElementById('exportCompanies').onclick=exportCompanies;
+['companySearch', 'provinceFilter', 'cityFilter', 'statusFilter', 'sortFilter', 'globalSearch', 'salesBand', 'minSales', 'maxSales', 'companyLimit', 'companyMetric']
+  .forEach(id => document.getElementById(id).addEventListener('input', renderCompanies));
+document.getElementById('companyScope').onchange = () => {
+  document.getElementById('onlySelectedCompanies').checked = false;
+  renderCompanies();
+};
+document.getElementById('presetCities').onclick = () => setCompanyScenario('city', 500);
+document.getElementById('presetProvinces').onclick = () => setCompanyScenario('province', 10);
+document.getElementById('toggleCompanySelection').onclick = () => {
+  const allSelected = companyResults.every(row => selectedCompanies.has(row));
+  for (const row of companyResults) {
+    if (allSelected) selectedCompanies.delete(row);
+    else selectedCompanies.add(row);
+  }
+  renderCompanyTable();
+};
+document.getElementById('onlySelectedCompanies').onchange = () => {
+  companyPage = 0;
+  renderCompanyTable();
+};
+document.getElementById('companiesPrevious').onclick = () => {
+  companyPage--;
+  renderCompanyTable();
+};
+document.getElementById('companiesNext').onclick = () => {
+  companyPage++;
+  renderCompanyTable();
+};
+document.getElementById('exportCompanies').onclick = () => exportCompanies(false);
+document.getElementById('exportSelectedCompanies').onclick = () => exportCompanies(true);
+['oppType','oppSearch'].forEach(id=>document.getElementById(id).addEventListener('input',renderOpportunities));document.getElementById('phoneSearch').oninput=renderPhonebook;['smsProvince','smsSegment','smsStatus','smsBatchSize'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{smsBatchOffset=0;renderSmsAudience()}));document.getElementById('smsMessage').addEventListener('input',e=>{let n=e.target.value.length;document.getElementById('smsCharCount').textContent=fmt(n)+' کاراکتر';document.getElementById('smsParts').textContent=fmt(Math.max(1,Math.ceil(n/(/[\u0000-\u007f]/.test(e.target.value)?160:70))))+' بخش پیامک تقریبی'});['smsProvince','smsSegment','smsStatus','smsBatchSize'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{smsBatchOffset=0;renderSmsAudience()}));document.getElementById('smsOpen').onclick=openSmsBatch;document.getElementById('smsCopyPhones').onclick=copySmsBatchPhones;document.getElementById('smsNext').onclick=()=>{smsBatchOffset++;renderSmsAudience()};document.getElementById('smsReset').onclick=()=>{smsBatchOffset=0;renderSmsAudience()};document.getElementById('geoProvince').onchange=updateMap;
 document.getElementById('locateMe').onclick=()=>{if(!navigator.geolocation)return alert('مرورگر از GPS پشتیبانی نمی‌کند');navigator.geolocation.getCurrentPosition(pos=>{map.setView([pos.coords.latitude,pos.coords.longitude],11);L.marker([pos.coords.latitude,pos.coords.longitude]).addTo(map).bindPopup('موقعیت فعلی شما').openPopup()},()=>alert('دسترسی موقعیت مکانی داده نشد؛ مجوز GPS مرورگر را بررسی کنید.'))};
 document.getElementById('globalSearch').onkeydown=e=>{if(e.key==='Enter'){document.querySelector('[data-page="companies"]').click();document.getElementById('companySearch').value=e.target.value;renderCompanies()}};
 
@@ -239,5 +559,5 @@ async function copySmsBatchPhones(){
 (function(){const sel=document.getElementById('smsBatchSize'),cu=document.getElementById('smsBatchCustom');
  const sync=()=>{cu.style.display=sel.value==='custom'?'block':'none';smsBatchOffset=0;renderSmsAudience()};
  sel.addEventListener('change',sync);cu.addEventListener('input',()=>{smsBatchOffset=0;renderSmsAudience()});})();
-initCharts();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(window.Chart)initCharts();refreshCompanyBank();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();if(location.hash==='#companies')activatePage('companies');setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
