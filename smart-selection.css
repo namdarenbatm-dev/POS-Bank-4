@@ -1,0 +1,215 @@
+#smart-selection {
+  --smart-population: var(--blue2);
+  --smart-area: var(--c2, #128779);
+  --smart-sales: var(--c4, #6243bc);
+  --smart-concentration: var(--c5, #bf4360);
+  --smart-cap: #936000;
+}
+#smart-selection [hidden] { display: none !important; }
+#smart-selection .smart-controls,
+#smart-selection .smart-empty,
+#smart-selection .smart-report,
+#smart-selection .smart-provinces,
+#smart-selection .smart-status { margin-bottom: 15px; }
+#smart-selection .smart-target {
+  display: grid;
+  grid-template-columns: minmax(140px, 185px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+#smart-selection .smart-target .field,
+#smart-selection .smart-rules .field { width: 100%; min-width: 0; }
+#smart-selection .smart-target .field { direction: ltr; text-align: right; }
+#smart-selection .smart-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+#smart-selection .smart-gauge {
+  --accent: var(--blue2);
+  --track: color-mix(in srgb, var(--accent) 15%, var(--bg));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--card));
+}
+#smart-selection .smart-area { --accent: var(--smart-area); }
+#smart-selection .smart-sales { --accent: var(--smart-sales); }
+#smart-selection .smart-concentration { --accent: var(--smart-concentration); }
+#smart-selection .smart-cap { --accent: var(--smart-cap); grid-column: span 2; }
+#smart-selection .smart-gauge-label,
+#smart-selection .smart-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+#smart-selection .smart-gauge-label { font-weight: 700; }
+#smart-selection .smart-gauge output {
+  color: var(--navy);
+  background: var(--track);
+  border-radius: 7px;
+  min-width: 34px;
+  padding: 1px 5px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#smart-selection .smart-scale { color: #536981; font-size: 10px; }
+#smart-selection .smart-gauge input[type="range"] {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 25px;
+  margin: 0;
+  direction: ltr;
+  background: transparent;
+  cursor: pointer;
+}
+#smart-selection .smart-gauge input[type="range"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#smart-selection .smart-gauge input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--accent) var(--progress, 0%), var(--track) var(--progress, 0%));
+}
+#smart-selection .smart-gauge input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--accent) var(--progress, 0%), var(--track) var(--progress, 0%));
+}
+#smart-selection .smart-gauge input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -6px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+#smart-selection .smart-gauge input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+#smart-selection .smart-rules,
+#smart-selection .smart-empty,
+#smart-selection .smart-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+#smart-selection .smart-rules { align-items: end; }
+#smart-selection .smart-rules .field-wrap { flex: 1 1 270px; min-width: 0; }
+#smart-selection .smart-checkbox { display: flex; align-items: center; gap: 6px; min-height: 42px; font-size: 12px; }
+#smart-selection .smart-checkbox input { width: 16px; height: 16px; accent-color: var(--blue); }
+#smart-selection .smart-method,
+#smart-selection .smart-provinces { font-size: 12px; }
+#smart-selection .smart-method {
+  border-top: 1px solid var(--line);
+  margin-top: 11px;
+  padding-top: 9px;
+}
+#smart-selection summary { cursor: pointer; color: var(--blue); font-weight: 700; }
+#smart-selection .smart-method p { margin: 6px 0 0; line-height: 1.9; color: #536981; }
+#smart-selection a { color: var(--blue); }
+#smart-selection .smart-empty { justify-content: space-between; }
+#smart-selection .smart-empty h3, #smart-selection .smart-empty p { margin: 0; }
+#smart-selection .smart-empty h3 { font-size: 14px; }
+#smart-selection .smart-empty p { font-size: 12px; color: #536981; margin-top: 5px; }
+#smart-selection .smart-status {
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid #d6e6f4;
+  border-radius: 11px;
+  background: #edf6ff;
+  color: #124572;
+  font-size: 12px;
+  line-height: 1.7;
+}
+#smart-selection .smart-status[data-warning="true"] { border-color: #efdfb3; color: #694709; background: #fff7e4; }
+#smart-selection .smart-kpis .kpi-value { margin-top: 7px; }
+#smart-selection .smart-report-head { flex-wrap: wrap; }
+#smart-selection .smart-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#smart-selection .smart-chart {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px;
+}
+#smart-selection .smart-chart h4 { margin: 0 0 9px; font-size: 12px; color: var(--ink); }
+#smart-selection .smart-pie-layout {
+  display: grid;
+  grid-template-columns: minmax(65px, 135px) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+#smart-selection .smart-pie { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+#smart-selection #smart-pie-key { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; min-width: 0; }
+#smart-selection #smart-pie-key li {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.45;
+}
+#smart-selection .smart-swatch { width: 7px; height: 7px; border-radius: 50%; }
+#smart-selection .smart-city-label { overflow-wrap: anywhere; }
+#smart-selection .smart-share { color: #536981; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#smart-selection .smart-bars { display: grid; grid-template-columns: repeat(var(--columns, 6), minmax(0, 1fr)); gap: 6px; }
+#smart-selection .smart-bar { min-width: 0; display: grid; grid-template-rows: 140px minmax(24px, auto); gap: 4px; }
+#smart-selection .smart-bar-plot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+#smart-selection .smart-bar-value, #smart-selection .smart-bar-label {
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#smart-selection .smart-bar-fill { display: block; width: min(60%, 40px); min-height: 1px; border-radius: 5px 5px 0 0; background: var(--blue2); }
+#smart-selection .smart-bar-value { margin-bottom: 4px; color: var(--blue); font-variant-numeric: tabular-nums; }
+#smart-selection .smart-pages { justify-content: space-between; margin-top: 10px; color: #536981; font-size: 11px; }
+#smart-selection .smart-pages span { text-align: center; flex: 1; }
+#smart-selection button:disabled { opacity: .5; cursor: default; transform: none; }
+#smart-selection .smart-provinces[open] > summary { margin-bottom: 10px; }
+#smart-selection .smart-company-tools { margin-bottom: 9px; }
+#smart-selection table td:first-child { white-space: normal; min-width: 140px; }
+@media (max-width: 1000px) {
+  #smart-selection .smart-chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  #smart-selection .smart-target { grid-template-columns: 1fr; }
+  #smart-selection .smart-pie-layout { grid-template-columns: minmax(65px, 90px) minmax(0, 1fr); gap: 8px; }
+  #smart-selection .smart-gauges { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #smart-selection .smart-gauge { padding-inline: 8px; }
+  #smart-selection .smart-gauge-label { font-size: 11px; }
+  #smart-selection .smart-pages { gap: 5px; }
+  #smart-selection .smart-pages .btn { padding-inline: 10px !important; }
+}
+@media (pointer: coarse) {
+  #smart-selection .smart-gauge input[type="range"] { height: 42px; }
+}

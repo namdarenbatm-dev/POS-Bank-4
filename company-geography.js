@@ -34,7 +34,12 @@ const companyGeography = (() => {
     'گلستان': 'گرگان', 'گیلان': 'رشت', 'لرستان': 'خرم آباد', 'مازندران': 'ساری',
     'مرکزی': 'اراک', 'هرمزگان': 'بندرعباس', 'همدان': 'همدان', 'یزد': 'یزد'
   };
-  const capitals = new Set(Object.entries(capitalNames).map(([province, city]) => key(province) + '|' + key(city)));
+  const capitalByProvince = new Map(Object.entries(capitalNames).map(([province, city]) => [key(province), city]));
+  const capitals = new Set([...capitalByProvince].map(([province, city]) => province + '|' + key(city)));
+
+  function capitalFor(province) {
+    return capitalByProvince.get(key(province)) ?? '';
+  }
 
   // GeoNames Iran gazetteer, city-center coordinates. CC BY 4.0.
   // https://www.geonames.org/ and https://download.geonames.org/export/dump/IR.zip
@@ -315,5 +320,5 @@ const companyGeography = (() => {
     return solve(group).indices;
   }
 
-  return {key, provinceName, prepare, spaced};
+  return {key, provinceName, capitalFor, prepare, spaced};
 })();

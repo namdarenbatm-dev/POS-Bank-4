@@ -186,7 +186,8 @@ body .splash-line{background:#ffffff33!important}
 .card-head span{background:linear-gradient(90deg,#eaf3fc,#f0ecfb)!important;color:#5b6f86}
 .pill{background:#e2effb;color:#0a5fae}.pill.green{background:#dff5ec;color:#0e8a63}.pill.orange{background:#fdf0d6;color:#a2650a}.pill.red{background:#fde6ea;color:#c2374d}
 .hero{background:linear-gradient(120deg,#00305f 0%,#004a8e 40%,#0a8fc4 80%,#12a594 120%)!important}
-.nav button:nth-child(1) .ico{color:#7cc4ff}.nav button:nth-child(2) .ico{color:#6fe3d0}.nav button:nth-child(3) .ico{color:#ffd37a}.nav button:nth-child(4) .ico{color:#c9b6ff}.nav button:nth-child(5) .ico{color:#ff9fb0}.nav button:nth-child(6) .ico{color:#8fe0f2}.nav button:nth-child(7) .ico{color:#b6e38a}
+.nav button[data-page="dashboard"] .ico{color:#7cc4ff}.nav button[data-page="geo"] .ico{color:#6fe3d0}.nav button[data-page="companies"] .ico{color:#ffd37a}.nav button[data-page="opportunities"] .ico{color:#c9b6ff}.nav button[data-page="phonebook"] .ico{color:#ff9fb0}.nav button[data-page="sms"] .ico{color:#8fe0f2}.nav button[data-page="data"] .ico{color:#b6e38a}
+.nav button[data-page="smart-selection"] .ico{color:#7ce2ea}
 .nav button.active .ico{color:var(--blue)!important}
 @media(max-width:720px){.nav button .ico{color:inherit!important}}
 .btn.secondary{background:linear-gradient(135deg,#e6f0fb,#efe9fb)!important}

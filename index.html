@@ -87,11 +87,12 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 .app-brand img{display:block!important;width:210px!important;max-width:32vw!important;height:auto!important;max-height:none!important;aspect-ratio:262/192!important;object-fit:contain!important;object-position:center!important;overflow:visible!important;flex:0 0 auto!important}
 @media(max-width:720px){.app-brand img{width:clamp(126px,36vw,160px)!important;max-width:44vw!important}}
 
-</style><link rel="stylesheet" href="./design.css?v=25"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
+</style><link rel="stylesheet" href="./design.css?v=27"><link rel="stylesheet" href="./smart-selection.css?v=27"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
 <div class="shell"><aside class="sidebar"><div class="pb-brand"><img src="./logo-tosan-white.png?v=23" alt="توسن تکنو"><div><b>بانک هدایت تراکنش ایران</b><small>TOSAN TECHNO</small></div></div><div class="nav-label">مرکز تصمیم‌گیری</div><nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>داشبورد مدیریتی</button>
 <button data-page="geo"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>هوش جغرافیایی</button>
 <button data-page="companies"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2"/></svg></span>شرکت‌ها و رتبه‌بندی</button>
+<button data-page="smart-selection"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-3m4 3V8m4 7V5m4 10v-4"/></svg></span>انتخاب هوشمند شرکت‌ها</button>
 <button data-page="opportunities"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>فرصت‌های فروش</button>
 <button data-page="phonebook"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>دفترچه تلفن</button>
 <button data-page="sms"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>کمپین پیامکی</button>
@@ -187,6 +188,127 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
     </div>
   </div>
 </section>
+<section id="smart-selection" class="page" aria-label="انتخاب هوشمند شرکت‌ها">
+  <div class="card smart-controls">
+    <div class="card-head"><h3>تنظیم سناریو</h3></div>
+    <div class="smart-target">
+      <label class="field-wrap" for="smart-target">تعداد شرکت‌های درخواستی
+        <input id="smart-target" class="field" type="number" min="1" max="500" step="1" value="500" inputmode="numeric">
+      </label>
+      <label class="smart-gauge smart-target-gauge">
+        <span class="smart-gauge-label"><span>تعداد انتخاب</span><output id="smart-target-value" for="smart-target-range">۵۰۰</output></span>
+        <input id="smart-target-range" type="range" min="1" max="500" value="500" step="1">
+        <span class="smart-scale"><span>۱</span><span id="smart-target-max">۵۰۰</span></span>
+      </label>
+    </div>
+
+    <div class="smart-gauges">
+      <label class="smart-gauge smart-population">
+        <span class="smart-gauge-label"><span>وزن جمعیت کل استان</span><output id="smart-population-value" for="smart-population">۵۰</output></span>
+        <input id="smart-population" type="range" min="0" max="100" step="1" value="50">
+        <span class="smart-scale"><span>۰</span><span>۱۰۰</span></span>
+      </label>
+      <label class="smart-gauge smart-area">
+        <span class="smart-gauge-label"><span>وزن مساحت استان</span><output id="smart-area-value" for="smart-area">۵۰</output></span>
+        <input id="smart-area" type="range" min="0" max="100" step="1" value="50">
+        <span class="smart-scale"><span>۰</span><span>۱۰۰</span></span>
+      </label>
+      <label class="smart-gauge smart-sales">
+        <span class="smart-gauge-label"><span>وزن فروش شرکت</span><output id="smart-sales-value" for="smart-sales">۵۰</output></span>
+        <input id="smart-sales" type="range" min="0" max="100" step="1" value="50">
+        <span class="smart-scale"><span>۰</span><span>۱۰۰</span></span>
+      </label>
+      <label class="smart-gauge smart-concentration">
+        <span class="smart-gauge-label"><span>جریمهٔ تمرکز در یک شهر</span><output id="smart-concentration-value" for="smart-concentration">۶۵</output></span>
+        <input id="smart-concentration" type="range" min="0" max="100" step="1" value="65">
+        <span class="smart-scale"><span>۰</span><span>۱۰۰</span></span>
+      </label>
+      <label class="smart-gauge smart-cap">
+        <span class="smart-gauge-label"><span>سقف هر مرکز از تعداد درخواستی</span><output id="smart-cap-value" for="smart-cap">۷٪</output></span>
+        <input id="smart-cap" type="range" min="1" max="25" step="1" value="7">
+        <span class="smart-scale"><span>۱٪</span><span>۲۵٪</span></span>
+      </label>
+    </div>
+
+    <div class="smart-rules">
+      <label class="field-wrap">روش انتخاب شهرها
+        <select id="smart-mode" class="field">
+          <option value="base-centers">یک شرکت از هر شهر، تکمیل از مراکز استان‌ها</option>
+          <option value="one-per-city">حداکثر یک شرکت از هر شهر</option>
+        </select>
+      </label>
+      <label class="smart-checkbox"><input id="smart-dedupe" type="checkbox" checked> حذف شرکت‌های هم‌نام یا با شمارهٔ مشترک</label>
+    </div>
+    <details class="smart-method">
+      <summary>روش محاسبه و منبع داده</summary>
+      <p>شرکت دوم به بعد فقط از مرکز استان مجاز است. در حالت وزن برابر، سهمیهٔ اولیه از ریشهٔ دوم حاصل‌ضرب سهم جمعیت و سهم مساحت استان به دست می‌آید. سهمیه با ظرفیت بانک و سقف انتخاب تنظیم می‌شود. وزن‌ها نسبت به هم محاسبه می‌شوند و اگر هر دو صفر باشند، برابر در نظر گرفته می‌شوند.</p>
+      <p>موتور پوشش شهرها را در اولویت می‌گذارد و فروش ماهانهٔ ثبت‌شده، فاصله از سهمیه و تعداد جفت شرکت‌های هم‌شهر را در انتخاب نهایی لحاظ می‌کند. جفت‌های هم‌شهر شاخص تمرکز جغرافیایی‌اند. <a href="https://www.citypopulation.de/en/iran/cities/" target="_blank" rel="noopener">برآورد جمعیت ۲۰۲۳ و مساحت استان‌ها</a></p>
+    </details>
+  </div>
+
+  <div id="smart-empty" class="card smart-empty">
+    <div><h3 id="smart-empty-title">بانک شرکت‌ها را وارد کنید</h3><p id="smart-empty-text">فایل Excel یا CSV را بارگذاری کنید تا سهمیهٔ استان‌ها و فهرست شرکت‌ها محاسبه شود.</p></div>
+    <button class="btn" type="button" id="smart-import">ورود فایل</button>
+  </div>
+  <div id="smart-status" class="smart-status" role="status" hidden></div>
+
+  <div id="smart-results" hidden>
+    <div class="grid kpis smart-kpis">
+      <div class="card"><div class="kpi-top">شرکت منتخب</div><div class="kpi-value" id="smart-total"></div><div class="kpi-note" id="smart-total-note"></div></div>
+      <div class="card"><div class="kpi-top">شهر پوشش‌داده‌شده</div><div class="kpi-value" id="smart-coverage"></div><div class="kpi-note" id="smart-coverage-note"></div></div>
+      <div class="card"><div class="kpi-top">فروش ماهانهٔ منتخب‌ها</div><div class="kpi-value" id="smart-total-sales"></div><div class="kpi-note">دستگاه، بر اساس فروش ثبت‌شده</div></div>
+      <div class="card"><div class="kpi-top">جفت شرکت‌های هم‌شهر</div><div class="kpi-value" id="smart-pairs"></div><div class="kpi-note" id="smart-cap-note"></div></div>
+    </div>
+
+    <div class="card smart-report">
+      <div class="card-head smart-report-head"><h3>توزیع انتخاب‌ها بین شهرها</h3><button id="smart-report-export" class="btn secondary" type="button">CSV گزارش شهرها</button></div>
+      <div class="smart-chart-grid">
+        <section class="smart-chart" aria-labelledby="smart-pie-title">
+          <h4 id="smart-pie-title">درصد از کل انتخاب‌ها</h4>
+          <div class="smart-pie-layout">
+            <div class="smart-pie" id="smart-pie" role="img"></div>
+            <ul id="smart-pie-key" aria-label="سهم و تعداد شرکت هر شهر"></ul>
+          </div>
+        </section>
+        <section class="smart-chart" aria-labelledby="smart-bars-title">
+          <h4 id="smart-bars-title">تعداد شرکت‌ها، از بیشترین</h4>
+          <div id="smart-bars" class="smart-bars" role="list" aria-label="تعداد شرکت‌ها به صورت نزولی"></div>
+        </section>
+      </div>
+      <nav class="smart-pages" aria-label="صفحات گزارش شهرها">
+        <button id="smart-report-prev" class="btn ghost" type="button">شهرهای قبلی</button>
+        <span id="smart-report-page" aria-live="polite"></span>
+        <button id="smart-report-next" class="btn ghost" type="button">شهرهای بعدی</button>
+      </nav>
+    </div>
+
+    <details class="card smart-provinces">
+      <summary>سهمیهٔ مراکز استان‌ها</summary>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">استان</th><th scope="col">مرکز استان</th><th scope="col">جمعیت</th><th scope="col">مساحت (کیلومتر مربع)</th><th scope="col">سهمیهٔ اولیهٔ تکمیلی</th><th scope="col">منتخب تکمیلی</th><th scope="col">کل منتخب مرکز</th></tr></thead>
+          <tbody id="smart-province-rows"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="card smart-companies">
+      <div class="card-head smart-report-head"><h3>شرکت‌های منتخب</h3><button id="smart-export" class="btn secondary" type="button">CSV شرکت‌ها</button></div>
+      <div class="toolbar smart-company-tools"><input id="smart-search" class="field searchwide" placeholder="جست‌وجو در نام شرکت، شهر یا استان" aria-label="جست‌وجو در شرکت‌های منتخب"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">شرکت</th><th scope="col">استان</th><th scope="col">شهر</th><th scope="col">فروش ماهانه</th><th scope="col">شماره تماس</th><th scope="col">نوع انتخاب</th></tr></thead>
+          <tbody id="smart-company-rows"></tbody>
+        </table>
+      </div>
+      <nav class="smart-pages" aria-label="صفحات شرکت‌های منتخب">
+        <button id="smart-prev" class="btn ghost" type="button">صفحهٔ قبل</button>
+        <span id="smart-page" aria-live="polite"></span>
+        <button id="smart-next" class="btn ghost" type="button">صفحهٔ بعد</button>
+      </nav>
+    </div>
+  </div>
+</section>
 <section id="opportunities" class="page"><div class="grid kpis"><div class="card"><div class="kpi-top">بدون فروش <span class="kpi-icon">◌</span></div><div class="kpi-value" id="zeroSales">۱٬۵۹۴</div><div class="kpi-note">فرصت بالقوه برای بررسی و پیگیری</div></div><div class="card"><div class="kpi-top">نام شرکت ناقص <span class="kpi-icon">!</span></div><div class="kpi-value">۱٬۴۸۹</div><div class="kpi-note">۵۰٫۱٪ از رکوردها</div></div><div class="card"><div class="kpi-top">استان/شهر ناقص <span class="kpi-icon">⌖</span></div><div class="kpi-value">۱٬۰۸۰</div><div class="kpi-note">رکورد فاقد استان</div></div><div class="card"><div class="kpi-top">تمرکز فروش ۵ استان اول <span class="kpi-icon">▥</span></div><div class="kpi-value">۷۲٪</div><div class="kpi-note">از فروش رکوردهای دارای استان</div></div></div><div class="card"><div class="card-head"><h3>شرکت‌های نیازمند اقدام</h3><span>فیلتر بر اساس وضعیت و فروش</span></div><div class="toolbar"><select id="oppType" class="field"><option value="zero">بدون فروش</option><option value="missing">اطلاعات ناقص</option><option value="positive">دارای فروش</option></select><input id="oppSearch" class="field searchwide" placeholder="جست‌وجوی نام یا شماره تماس"></div><div class="table-wrap"><table><thead><tr><th>نام شرکت</th><th>شماره تماس</th><th>استان</th><th>شهر</th><th>وضعیت تماس</th><th>فروش ماهانه (دستگاه)</th><th>اقدام پیشنهادی</th></tr></thead><tbody id="oppRows"></tbody></table></div></div></section>
 <section id="phonebook" class="page"><div class="card"><div class="card-head"><h3>دفترچه تلفن شبکه</h3><span>جست‌وجوی سریع شماره‌ها و اشخاص</span></div><div class="toolbar"><input id="phoneSearch" class="field searchwide" placeholder="جست‌وجو با نام شرکت، مدیرعامل، شماره تماس، شهر یا استان"></div><div class="phone-layout"><div class="card contact-list" id="contactList" style="padding:0"></div><div class="card profile" id="contactProfile"><div class="empty">برای مشاهده شناسنامه مخاطب، یک رکورد را انتخاب کنید.</div></div></div></div></section>
 <section id="sms" class="page">
@@ -219,7 +341,9 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 <section id="data" class="page"><div class="grid two"><div class="card"><div class="card-head"><h3>ورود و به‌روزرسانی اطلاعات</h3><span>Excel / CSV</span></div><p class="muted" style="font-size:12px;line-height:2">فایل اکسل مشتریان را وارد کنید. پردازش در مرورگر انجام می‌شود و فایل شما به سرور دیگری ارسال نمی‌شود.</p><button class="btn" id="importMain">انتخاب فایل اکسل</button><div id="importMsg" class="muted" style="font-size:11px;margin-top:12px">فایل مبنا: ۲٬۹۷۰ رکورد؛ برای بارگذاری کامل جزئیات، فایل اصلی را انتخاب کنید.</div></div><div class="card"><div class="card-head"><h3>کیفیت و کامل‌بودن داده</h3><span>کنترل کیفیت</span></div><div class="chartbox small"><canvas id="completenessChart"></canvas></div></div></div><div class="card" style="margin-top:15px"><div class="card-head"><h3>تعریف شاخص‌ها و محدودیت داده</h3></div><ul style="font-size:12px;line-height:2.4;color:#5f7185"><li>واحد و بازه زمانی ستون «کل فروش» به تعداد دستگاه کارتخوان فروخته‌شده در ماه تعریف شده است.</li><li>فایل فقط یک مقدار ماهانه برای هر رکورد دارد؛ روند ماه‌به‌ماه تا دریافت داده چند ماه قابل محاسبه نیست.</li><li>نام شرکت در حدود نیمی از رکوردها خالی است؛ تعداد ردیف‌ها را نباید معادل تعداد شرکت‌های یکتا دانست.</li><li>امتیاز اولیه صرفاً رتبه‌بندی تحلیلی است و پس از تعریف ظرفیت خرید، رشد و کیفیت همکاری باید بازتنظیم شود.</li></ul></div></section>
 <div class="footer">بانک هدایت تراکنش ایران · TOSAN TECHNO · SMART INNOVATION</div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="./company-geography.js?v=26"></script>
+<script src="./company-geography.js?v=27"></script>
+<script src="./smart-selection-engine.js?v=27"></script>
+<script src="./smart-selection.js?v=27"></script>
 <script>
 const fmt=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let records=[], charts={}, map=null, miniMap=null, selected=null;
@@ -439,7 +563,12 @@ function exportCompanies(onlySelected) {
     if (hasPurchaseCapacity) values.push(row.capacity);
     return [...values, score(row)];
   });
-  const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(value => {
+  const filename = (onlySelected ? 'tosan-selected-companies-' : 'tosan-target-companies-') + document.getElementById('companyScope').value + '.csv';
+  downloadCsv([headers, ...rows], filename);
+}
+
+function downloadCsv(rows, filename) {
+  const csv = '\uFEFF' + rows.map(row => row.map(value => {
     const text = String(value ?? '');
     const safeText = typeof value === 'string' && /^[\s\uFEFF]*[=+\-@]/.test(text) ? "'" + text : text;
     return '"' + safeText.replace(/"/g, '""') + '"';
@@ -447,7 +576,7 @@ function exportCompanies(onlySelected) {
   const link = document.createElement('a');
   const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   link.href = url;
-  link.download = (onlySelected ? 'tosan-selected-companies-' : 'tosan-target-companies-') + document.getElementById('companyScope').value + '.csv';
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -462,6 +591,7 @@ function setCompanyScenario(scope, limit) {
 function refreshCompanyBank() {
   selectedCompanies.clear();
   companyLocations = companyGeography.prepare(records);
+  smartSelectionPage.load(records, companyLocations);
   hasPurchaseCapacity = records.some(row => row.capacity !== null);
   const capacityOption = document.querySelector('#companyMetric option[value="capacity"]');
   capacityOption.disabled = !hasPurchaseCapacity;
@@ -483,6 +613,10 @@ function updateMap(){map=drawMap('iranMap',map,document.getElementById('geoProvi
 function updateMiniMap(){miniMap=drawMap('miniMap',miniMap,'')}
 function loadRows(rows){records=rows.map(norm);try{localStorage.setItem('tosan-techno-rows',JSON.stringify(rows))}catch(e){}document.getElementById('kRows').textContent=fmt(records.length);document.getElementById('kSales').textContent=fmt(records.reduce((s,r)=>s+r.sales,0));document.getElementById('kActive').textContent=fmt(records.filter(r=>r.sales>0).length);document.getElementById('kProvinces').textContent=fmt(provinces().length);document.getElementById('zeroSales').textContent=fmt(records.filter(r=>r.sales===0).length);fillSelect('provinceFilter',provinces());fillSelect('geoProvince',provinces());fillSelect('statusFilter',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('smsProvince',provinces());fillSelect('smsStatus',[...new Set(records.map(r=>r.status).filter(Boolean))].sort());fillSelect('cityFilter',[...new Set(records.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fa')));document.getElementById('importMsg').textContent='بارگذاری موفق: '+fmt(records.length)+' ردیف';refreshCompanyBank();renderGeo();renderOpportunities();renderPhonebook();renderSmsAudience();updateMap();updateMiniMap()}
 async function importFile(file){try{const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array',raw:true});const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{defval:''});if(!rows.length)throw Error('فایل خالی است');loadRows(rows)}catch(e){alert('خطا در خواندن فایل: '+e.message)}}
+const smartSelectionPage = smartSelection.mount({
+ geography: companyGeography, format: fmt, ascii: asciiDigits, searchKey: normalizedText, downloadCsv
+});
+
 function activatePage(page){
  const target=document.getElementById(page);if(!target)return;
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
@@ -491,8 +625,16 @@ function activatePage(page){
  document.getElementById('pageTitle').textContent=navButton?navButton.textContent.trim():(page==='sms'?'کمپین پیامکی':'');
  if(page==='geo')updateMap();
  if(page==='sms')renderSmsAudience();
+ smartSelectionPage.setActive(page==='smart-selection');
+ if(page==='smart-selection' && location.hash!=='#smart-selection') history.replaceState(null,'','#smart-selection');
+ else if(page!=='smart-selection' && location.hash==='#smart-selection') history.replaceState(null,'',location.pathname+location.search);
+
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activatePage(b.dataset.page));
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#smart-selection')activatePage('smart-selection');
+ else if(document.getElementById('smart-selection').classList.contains('active'))activatePage(location.hash==='#companies'?'companies':'dashboard');
+});
 document.getElementById('smsQuickOpen').onclick=()=>activatePage('sms');
 document.getElementById('importTop').onclick=document.getElementById('importMain').onclick=()=>document.getElementById('fileInput').click();document.getElementById('fileInput').onchange=e=>e.target.files[0]&&importFile(e.target.files[0]);
 ['companySearch', 'provinceFilter', 'cityFilter', 'statusFilter', 'sortFilter', 'globalSearch', 'salesBand', 'minSales', 'maxSales', 'companyLimit', 'companyMetric']
@@ -591,5 +733,5 @@ async function copySmsBatchPhones(){
 (function(){const sel=document.getElementById('smsBatchSize'),cu=document.getElementById('smsBatchCustom');
  const sync=()=>{cu.style.display=sel.value==='custom'?'block':'none';smsBatchOffset=0;renderSmsAudience()};
  sel.addEventListener('change',sync);cu.addEventListener('input',()=>{smsBatchOffset=0;renderSmsAudience()});})();
-if(window.Chart)initCharts();refreshCompanyBank();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();if(location.hash==='#companies')activatePage('companies');setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(window.Chart)initCharts();refreshCompanyBank();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();if(location.hash==='#companies')activatePage('companies');else if(location.hash==='#smart-selection')activatePage('smart-selection');setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
