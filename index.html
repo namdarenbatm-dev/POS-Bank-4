@@ -111,6 +111,8 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
       <div class="company-scenario-head">
         <h4 id="scenarioTitle">سناریوی انتخاب نمایندگان</h4>
         <div class="company-actions">
+          <button type="button" class="company-preset" id="presetAllCities" aria-pressed="false">هر شهر یک شرکت</button>
+          <button type="button" class="company-preset" id="presetSpacedCities" aria-pressed="false">فاصلهٔ ۵۰ کیلومتر با معافیت مراکز</button>
           <button type="button" class="company-preset" id="presetCities" aria-pressed="false">۵۰۰ شهر یکتا</button>
           <button type="button" class="company-preset" id="presetProvinces" aria-pressed="false">۱۰ استان یکتا</button>
         </div>
@@ -120,7 +122,9 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
           <select id="companyScope" class="field">
             <option value="browse">همه نتایج جست‌وجو</option>
             <option value="ranked">شرکت‌های برتر بدون محدودیت جغرافیایی</option>
-            <option value="city">یک شرکت از هر شهر</option>
+            <option value="city-all">هر شهر یک شرکت</option>
+            <option value="city-spaced">هر شهر یک شرکت، بیش از ۵۰ کیلومتر به‌جز مراکز استان</option>
+            <option value="city">یک شرکت از هر شهر با تعداد دلخواه</option>
             <option value="province">یک شرکت از هر استان</option>
           </select>
         </label>
@@ -215,6 +219,7 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 <section id="data" class="page"><div class="grid two"><div class="card"><div class="card-head"><h3>ورود و به‌روزرسانی اطلاعات</h3><span>Excel / CSV</span></div><p class="muted" style="font-size:12px;line-height:2">فایل اکسل مشتریان را وارد کنید. پردازش در مرورگر انجام می‌شود و فایل شما به سرور دیگری ارسال نمی‌شود.</p><button class="btn" id="importMain">انتخاب فایل اکسل</button><div id="importMsg" class="muted" style="font-size:11px;margin-top:12px">فایل مبنا: ۲٬۹۷۰ رکورد؛ برای بارگذاری کامل جزئیات، فایل اصلی را انتخاب کنید.</div></div><div class="card"><div class="card-head"><h3>کیفیت و کامل‌بودن داده</h3><span>کنترل کیفیت</span></div><div class="chartbox small"><canvas id="completenessChart"></canvas></div></div></div><div class="card" style="margin-top:15px"><div class="card-head"><h3>تعریف شاخص‌ها و محدودیت داده</h3></div><ul style="font-size:12px;line-height:2.4;color:#5f7185"><li>واحد و بازه زمانی ستون «کل فروش» به تعداد دستگاه کارتخوان فروخته‌شده در ماه تعریف شده است.</li><li>فایل فقط یک مقدار ماهانه برای هر رکورد دارد؛ روند ماه‌به‌ماه تا دریافت داده چند ماه قابل محاسبه نیست.</li><li>نام شرکت در حدود نیمی از رکوردها خالی است؛ تعداد ردیف‌ها را نباید معادل تعداد شرکت‌های یکتا دانست.</li><li>امتیاز اولیه صرفاً رتبه‌بندی تحلیلی است و پس از تعریف ظرفیت خرید، رشد و کیفیت همکاری باید بازتنظیم شود.</li></ul></div></section>
 <div class="footer">بانک هدایت تراکنش ایران · TOSAN TECHNO · SMART INNOVATION</div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./company-geography.js?v=26"></script>
 <script>
 const fmt=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let records=[], charts={}, map=null, miniMap=null, selected=null;
@@ -264,7 +269,7 @@ function locationKey(value, prefix = '') {
   return ['', '-', '—', '0', 'نامشخص', 'ندارد', 'ثبتنشده', 'null', 'n/a'].includes(key) ? '' : key;
 }
 
-function companyMatches() {
+function companyMatches(useGeography) {
   const value = id => document.getElementById(id).value;
   const query = normalizedText(value('companySearch') || value('globalSearch'));
   const province = value('provinceFilter');
@@ -275,15 +280,21 @@ function companyMatches() {
   const band = value('salesBand');
   const min = numberFromBank(value('minSales'));
   const max = numberFromBank(value('maxSales'));
-  return records.filter(row =>
-    (!query || normalizedText([row.company, row.ceo, row.phone, row.city, row.province].join(' ')).includes(query)) &&
-    (!province || (provinceKey ? locationKey(row.province, /^استان /u) === provinceKey : row.province === province)) &&
-    (!city || (cityKey ? locationKey(row.city) === cityKey : row.city === city)) &&
-    (!status || row.status === status) &&
-    bandOK(row.sales, band) &&
-    (min === null || row.sales >= min) &&
-    (max === null || row.sales <= max)
-  );
+  const filteredProvince = companyGeography.key(companyGeography.provinceName(province));
+  return records.filter(row => {
+    const location = useGeography ? companyLocations.get(row) ?? row : row;
+    return (
+      (!query || normalizedText([row.company, row.ceo, row.phone, row.city, row.province, location.city, location.province].join(' ')).includes(query)) &&
+      (!province || (useGeography && filteredProvince
+        ? companyGeography.key(location.province) === filteredProvince
+        : provinceKey ? locationKey(row.province, /^استان /u) === provinceKey : row.province === province)) &&
+      (!city || (cityKey ? locationKey(row.city) === cityKey || locationKey(location.city) === cityKey : row.city === city)) &&
+      (!status || row.status === status) &&
+      bandOK(row.sales, band) &&
+      (min === null || row.sales >= min) &&
+      (max === null || row.sales <= max)
+    );
+  });
 }
 
 function rankScenario(matches, scope, metric) {
@@ -292,10 +303,10 @@ function rankScenario(matches, scope, metric) {
   if (scope === 'ranked') return ranked;
   const visited = new Set();
   return ranked.filter(row => {
-    const province = locationKey(row.province, /^استان /u);
-    const city = locationKey(row.city);
-    if (!province || (scope === 'city' && !city)) return false;
-    const key = scope === 'province' ? province : JSON.stringify([province, city]);
+    const {province, city} = companyLocations.get(row);
+    if (!province || (scope !== 'province' && !city)) return false;
+    const provinceKey = companyGeography.key(province);
+    const key = scope === 'province' ? provinceKey : provinceKey + '|' + companyGeography.key(city);
     if (visited.has(key)) return false;
     visited.add(key);
     return true;
@@ -307,22 +318,29 @@ const selectedCompanies = new Set();
 let companyResults = [];
 let companyPage = 0;
 let hasPurchaseCapacity = false;
+let companyLocations = new Map();
+let companyUsesGeography = false;
 
 function renderCompanies() {
   const scope = document.getElementById('companyScope').value;
   const isScenario = scope !== 'browse';
+  const usesCity = scope.startsWith('city');
+  const allCities = scope === 'city-all' || scope === 'city-spaced';
+  companyUsesGeography = usesCity || scope === 'province';
   const limitInput = document.getElementById('companyLimit');
   const limitText = asciiDigits(limitInput.value).trim();
   const limit = Number(limitText.replace(/[,٬]/g, ''));
   const validLimit = /^(\d+|\d{1,3}([,٬]\d{3})+)$/.test(limitText) && Number.isSafeInteger(limit) && limit > 0;
   const metric = document.getElementById('companyMetric').value;
-  const matches = companyMatches();
+  const matches = companyMatches(companyUsesGeography);
 
-  document.getElementById('companyLimitField').hidden = !isScenario;
+  document.getElementById('companyLimitField').hidden = !isScenario || allCities;
   document.getElementById('companyMetricField').hidden = !isScenario;
   document.getElementById('sortFilter').hidden = isScenario;
   document.getElementById('companyCapacityColumn').hidden = !hasPurchaseCapacity;
-  limitInput.setAttribute('aria-invalid', String(isScenario && !validLimit));
+  limitInput.setAttribute('aria-invalid', String(isScenario && !allCities && !validLimit));
+  document.getElementById('presetAllCities').setAttribute('aria-pressed', String(scope === 'city-all'));
+  document.getElementById('presetSpacedCities').setAttribute('aria-pressed', String(scope === 'city-spaced'));
   document.getElementById('presetCities').setAttribute('aria-pressed', String(scope === 'city' && validLimit && limit === 500));
   document.getElementById('presetProvinces').setAttribute('aria-pressed', String(scope === 'province' && validLimit && limit === 10));
 
@@ -331,16 +349,25 @@ function renderCompanies() {
   hint.hidden = status.hidden = !isScenario;
   if (isScenario) {
     const available = rankScenario(matches, scope, metric);
-    companyResults = validLimit ? available.slice(0, limit) : [];
-    const metricHint = hasPurchaseCapacity ? '' : 'ستون ظرفیت خرید عددی در داده‌های فعلی موجود نیست. معیار رتبه‌بندی فروش ماهانه است. ';
-    const cityHint = scope === 'city' ? 'شهرهای هم‌نام در استان‌های متفاوت جدا حساب می‌شوند. ' : '';
-    const eligibility = scope === 'city' ? 'نام شرکت، شهر و استان' : scope === 'province' ? 'نام شرکت و استان' : 'نام شرکت';
+    const spaced = scope === 'city-spaced' ? companyGeography.spaced(available, companyLocations, metric) : null;
+    companyResults = allCities ? (spaced?.rows ?? available) : (validLimit ? available.slice(0, limit) : []);
+    const metricHint = hasPurchaseCapacity ? '' : 'چون دادهٔ عددی ظرفیت خرید در فایل موجود نیست، رتبه‌بندی بر اساس فروش ماهانه انجام می‌شود. ';
+    const cityHint = spaced
+      ? 'فاصلهٔ مستقیم بین هر دو شهر غیرمرکز باید بیش از ۵۰ کیلومتر باشد. مراکز استان از شرط فاصله معاف‌اند. '
+      : (usesCity ? 'شهرهای هم‌نام در استان‌های متفاوت جدا حساب می‌شوند. ' : '');
+    const eligibility = usesCity ? 'نام شرکت، شهر و استان' : scope === 'province' ? 'نام شرکت و استان' : 'نام شرکت';
     const capacityHint = metric === 'capacity' ? ' و ظرفیت خرید عددی' : '';
-    hint.textContent = metricHint + cityHint + 'شرایط ورود به نتیجه: ' + eligibility + capacityHint + '.';
-    status.dataset.shortfall = String(validLimit && available.length < limit);
-    status.textContent = !validLimit
-      ? 'تعداد درخواستی باید یک عدد صحیح بزرگ‌تر از صفر باشد.'
-      : fmt(companyResults.length) + ' شرکت از ' + fmt(limit) + ' درخواستی · ' + fmt(available.length) + ' مورد قابل انتخاب با فیلترهای فعلی';
+    hint.textContent = metricHint + cityHint + 'اطلاعات لازم برای انتخاب شامل ' + eligibility + capacityHint + ' است.';
+    const missing = spaced?.missingCoordinates ?? 0;
+    status.dataset.shortfall = String(missing > 0 || (!allCities && validLimit && available.length < limit));
+    if (allCities) {
+      status.textContent = fmt(companyResults.length) + ' شرکت از ' + fmt(companyResults.length) + ' شهر' +
+        (missing ? ' · ' + fmt(missing) + ' شهر غیرمرکز فاقد مختصات قابل تطبیق است.' : '');
+    } else {
+      status.textContent = !validLimit
+        ? 'تعداد درخواستی باید یک عدد صحیح بزرگ‌تر از صفر باشد.'
+        : fmt(companyResults.length) + ' شرکت از ' + fmt(limit) + ' درخواستی · ' + fmt(available.length) + ' مورد قابل انتخاب با فیلترهای فعلی';
+    }
   } else {
     const sort = document.getElementById('sortFilter').value;
     const compare = sort === 'name' ? (a, b) => a.company.localeCompare(b.company, 'fa')
@@ -377,11 +404,12 @@ function renderCompanyTable() {
   const empty = records.length ? 'شرکتی مطابق جست‌وجو و شرایط انتخاب یافت نشد.' : 'برای جست‌وجوی شرکت‌ها، فایل اکسل یا CSV بانک را وارد کنید.';
   const tbody = document.getElementById('companyRows');
   tbody.innerHTML = pageRows.map(row => {
+    const {province, city} = companyUsesGeography ? companyLocations.get(row) : row;
     const name = esc(row.company || 'نامشخص');
     const capacity = hasPurchaseCapacity ? '<td>' + (row.capacity === null ? '—' : fmt(row.capacity)) + '</td>' : '';
     return '<tr><td><input type="checkbox" aria-label="انتخاب ' + name + '"' + (selectedCompanies.has(row) ? ' checked' : '') + '></td>' +
       '<td><b>' + name + '</b></td><td>' + esc(row.ceo || '—') + '</td><td dir="ltr">' + esc(row.phone) + '</td>' +
-      '<td>' + esc(row.province || '—') + '</td><td>' + esc(row.city || '—') + '</td><td>' + esc(row.status || '—') + '</td>' +
+      '<td>' + esc(province || '—') + '</td><td>' + esc(city || '—') + '</td><td>' + esc(row.status || '—') + '</td>' +
       '<td>' + fmt(row.sales) + '</td>' + capacity + '<td><span class="pill">' + fmt(score(row)) + '</span></td></tr>';
   }).join('') || '<tr><td colspan="' + (hasPurchaseCapacity ? 10 : 9) + '" class="empty">' + empty + '</td></tr>';
   tbody.querySelectorAll('input').forEach((checkbox, index) => {
@@ -406,7 +434,8 @@ function exportCompanies(onlySelected) {
   if (hasPurchaseCapacity) headers.push('ظرفیت خرید');
   headers.push('امتیاز اولویت');
   const rows = results.map(row => {
-    const values = [row.company, row.ceo, row.phone, row.province, row.city, row.status, row.sales];
+    const {province, city} = companyUsesGeography ? companyLocations.get(row) : row;
+    const values = [row.company, row.ceo, row.phone, province, city, row.status, row.sales];
     if (hasPurchaseCapacity) values.push(row.capacity);
     return [...values, score(row)];
   });
@@ -425,13 +454,14 @@ function exportCompanies(onlySelected) {
 
 function setCompanyScenario(scope, limit) {
   document.getElementById('companyScope').value = scope;
-  document.getElementById('companyLimit').value = fmt(limit);
+  if (limit !== undefined) document.getElementById('companyLimit').value = fmt(limit);
   document.getElementById('onlySelectedCompanies').checked = false;
   renderCompanies();
 }
 
 function refreshCompanyBank() {
   selectedCompanies.clear();
+  companyLocations = companyGeography.prepare(records);
   hasPurchaseCapacity = records.some(row => row.capacity !== null);
   const capacityOption = document.querySelector('#companyMetric option[value="capacity"]');
   capacityOption.disabled = !hasPurchaseCapacity;
@@ -471,6 +501,8 @@ document.getElementById('companyScope').onchange = () => {
   document.getElementById('onlySelectedCompanies').checked = false;
   renderCompanies();
 };
+document.getElementById('presetAllCities').onclick = () => setCompanyScenario('city-all');
+document.getElementById('presetSpacedCities').onclick = () => setCompanyScenario('city-spaced');
 document.getElementById('presetCities').onclick = () => setCompanyScenario('city', 500);
 document.getElementById('presetProvinces').onclick = () => setCompanyScenario('province', 10);
 document.getElementById('toggleCompanySelection').onclick = () => {
