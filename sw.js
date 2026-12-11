@@ -1,8 +1,8 @@
-const CACHE = 'tosan-transaction-bank-v27';
+const CACHE = 'tosan-transaction-bank-v28';
 const SHELL = './index.html';
 const ASSETS = [
   './', SHELL, './manifest.json', './design.css?v=27', './company-geography.js?v=27',
-  './smart-selection.css?v=27', './smart-selection.js?v=27', './smart-selection-engine.js?v=27',
+  './smart-selection.css?v=28', './smart-selection.js?v=27', './smart-selection-engine.js?v=27',
   './logo-tosan-transparent.png', './logo-tosan-white.png',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon.png'

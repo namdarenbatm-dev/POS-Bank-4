@@ -60,7 +60,7 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-#smart-selection .smart-scale { color: #536981; font-size: 10px; }
+#smart-selection .smart-scale { direction: ltr; color: #536981; font-size: 10px; }
 #smart-selection .smart-gauge input[type="range"] {
   appearance: none;
   width: 100%;
