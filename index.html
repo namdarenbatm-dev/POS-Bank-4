@@ -87,7 +87,7 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 .app-brand img{display:block!important;width:210px!important;max-width:32vw!important;height:auto!important;max-height:none!important;aspect-ratio:262/192!important;object-fit:contain!important;object-position:center!important;overflow:visible!important;flex:0 0 auto!important}
 @media(max-width:720px){.app-brand img{width:clamp(126px,36vw,160px)!important;max-width:44vw!important}}
 
-</style><link rel="stylesheet" href="./design.css?v=27"><link rel="stylesheet" href="./smart-selection.css?v=28"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
+</style><link rel="stylesheet" href="./design.css?v=27"><link rel="stylesheet" href="./smart-selection.css?v=29"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hemedani/yekan@v3.0.0/font-face.css"></head><body><div class="splash" id="splash"><div class="splash-inner"><img class="splash-logo" src="./logo-tosan-white.png?v=23" alt="TOSAN TECHNO"><div class="splash-copy splash-title">بانک هدایت تراکنش ایران</div><div class="splash-sub">TOSAN TECHNO · SMART INNOVATION</div><div class="splash-line"></div></div></div>
 <div class="shell"><aside class="sidebar"><div class="pb-brand"><img src="./logo-tosan-white.png?v=23" alt="توسن تکنو"><div><b>بانک هدایت تراکنش ایران</b><small>TOSAN TECHNO</small></div></div><div class="nav-label">مرکز تصمیم‌گیری</div><nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>داشبورد مدیریتی</button>
 <button data-page="geo"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>هوش جغرافیایی</button>
@@ -190,7 +190,10 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 </section>
 <section id="smart-selection" class="page" aria-label="انتخاب هوشمند شرکت‌ها">
   <div class="card smart-controls">
-    <div class="card-head"><h3>تنظیم سناریو</h3></div>
+    <div class="card-head smart-report-head">
+      <h3>تنظیم سناریو</h3>
+      <a class="btn ghost" href="https://doi.org/10.1287/mksc.1050.0133" target="_blank" rel="noopener">مدل مرجع · پژوهش طراحی قلمرو فروش</a>
+    </div>
     <div class="smart-target">
       <label class="field-wrap" for="smart-target">تعداد شرکت‌های درخواستی
         <input id="smart-target" class="field" type="number" min="1" max="500" step="1" value="500" inputmode="numeric">
@@ -241,8 +244,10 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
     </div>
     <details class="smart-method">
       <summary>روش محاسبه و منبع داده</summary>
+      <p>مدل انتخاب تکنو بروکر با الهام از پژوهش «Sales Territory Design: Thirty Years of Modeling and Implementation» از زولتِنرز و سینها در نشریهٔ Marketing Science طراحی شده است.</p>
       <p>شرکت دوم به بعد فقط از مرکز استان مجاز است. در حالت وزن برابر، سهمیهٔ اولیه از ریشهٔ دوم حاصل‌ضرب سهم جمعیت و سهم مساحت استان به دست می‌آید. سهمیه با ظرفیت بانک و سقف انتخاب تنظیم می‌شود. وزن‌ها نسبت به هم محاسبه می‌شوند و اگر هر دو صفر باشند، برابر در نظر گرفته می‌شوند.</p>
       <p>موتور پوشش شهرها را در اولویت می‌گذارد و فروش ماهانهٔ ثبت‌شده، فاصله از سهمیه و تعداد جفت شرکت‌های هم‌شهر را در انتخاب نهایی لحاظ می‌کند. جفت‌های هم‌شهر شاخص تمرکز جغرافیایی‌اند. <a href="https://www.citypopulation.de/en/iran/cities/" target="_blank" rel="noopener">برآورد جمعیت ۲۰۲۳ و مساحت استان‌ها</a></p>
+      <p>در خروجی Excel، جمعیت شهر از سرشماری ۱۳۹۵ یا فایل ورودی می‌آید. مساحت شهر از فایل ورودی، <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> یا برآورد مرز اداری <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> است.</p>
     </details>
   </div>
 
@@ -293,7 +298,13 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
     </details>
 
     <div class="card smart-companies">
-      <div class="card-head smart-report-head"><h3>شرکت‌های منتخب</h3><button id="smart-export" class="btn secondary" type="button">CSV شرکت‌ها</button></div>
+      <div class="card-head smart-report-head">
+        <h3>شرکت‌های منتخب</h3>
+        <div class="smart-export-actions">
+          <button id="smart-workbook" class="btn" type="button">دانلود Excel تکنو بروکر</button>
+          <button id="smart-export" class="btn secondary" type="button">CSV شرکت‌ها</button>
+        </div>
+      </div>
       <div class="toolbar smart-company-tools"><input id="smart-search" class="field searchwide" placeholder="جست‌وجو در نام شرکت، شهر یا استان" aria-label="جست‌وجو در شرکت‌های منتخب"></div>
       <div class="table-wrap">
         <table>
@@ -343,7 +354,9 @@ main{min-width:0;padding:24px 28px 40px}.topbar{display:flex;justify-content:spa
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="./company-geography.js?v=27"></script>
 <script src="./smart-selection-engine.js?v=27"></script>
-<script src="./smart-selection.js?v=27"></script>
+<script src="./smart-city-statistics.js?v=29"></script>
+<script src="./techno-broker-workbook.js?v=29"></script>
+<script src="./smart-selection.js?v=29"></script>
 <script>
 const fmt=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let records=[], charts={}, map=null, miniMap=null, selected=null;
@@ -384,7 +397,9 @@ function norm(row) {
     city: get('شهر'),
     status: get('نتیجه تماس', 'وضعیت تماس'),
     sales: numberFromBank(get('کل فروش', 'فروش', 'فروش ماهانه', 'فروش ماهانه (دستگاه)')) ?? 0,
-    capacity: capacity !== null && capacity >= 0 ? capacity : null
+    capacity: capacity !== null && capacity >= 0 ? capacity : null,
+    cityPopulation: numberFromBank(get('جمعیت شهر','جمعیت شهر (نفر)')),
+    cityArea: numberFromBank(get('مساحت شهر','مساحت شهر (کیلومتر مربع)','مساحت شهر (km²)','مساحت شهر (km2)'))
   };
 }
 
@@ -617,6 +632,8 @@ const smartSelectionPage = smartSelection.mount({
  geography: companyGeography, format: fmt, ascii: asciiDigits, searchKey: normalizedText, downloadCsv
 });
 
+const smartRoutes = new Set(['#techno-broker','#smart-selection']);
+
 function activatePage(page){
  const target=document.getElementById(page);if(!target)return;
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
@@ -626,13 +643,13 @@ function activatePage(page){
  if(page==='geo')updateMap();
  if(page==='sms')renderSmsAudience();
  smartSelectionPage.setActive(page==='smart-selection');
- if(page==='smart-selection' && location.hash!=='#smart-selection') history.replaceState(null,'','#smart-selection');
- else if(page!=='smart-selection' && location.hash==='#smart-selection') history.replaceState(null,'',location.pathname+location.search);
+ if(page==='smart-selection' && location.hash!=='#techno-broker') history.replaceState(null,'','#techno-broker');
+ else if(page!=='smart-selection' && smartRoutes.has(location.hash)) history.replaceState(null,'',location.pathname+location.search);
 
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activatePage(b.dataset.page));
 window.addEventListener('hashchange',()=>{
- if(location.hash==='#smart-selection')activatePage('smart-selection');
+ if(smartRoutes.has(location.hash))activatePage('smart-selection');
  else if(document.getElementById('smart-selection').classList.contains('active'))activatePage(location.hash==='#companies'?'companies':'dashboard');
 });
 document.getElementById('smsQuickOpen').onclick=()=>activatePage('sms');
@@ -733,5 +750,5 @@ async function copySmsBatchPhones(){
 (function(){const sel=document.getElementById('smsBatchSize'),cu=document.getElementById('smsBatchCustom');
  const sync=()=>{cu.style.display=sel.value==='custom'?'block':'none';smsBatchOffset=0;renderSmsAudience()};
  sel.addEventListener('change',sync);cu.addEventListener('input',()=>{smsBatchOffset=0;renderSmsAudience()});})();
-if(window.Chart)initCharts();refreshCompanyBank();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();if(location.hash==='#companies')activatePage('companies');else if(location.hash==='#smart-selection')activatePage('smart-selection');setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(window.Chart)initCharts();refreshCompanyBank();renderSmsAudience();miniMap=drawMap('miniMap',miniMap,'');try{const saved=localStorage.getItem('tosan-techno-rows');if(saved)loadRows(JSON.parse(saved))}catch(e){}updateMap();if(location.hash==='#companies')activatePage('companies');else if(smartRoutes.has(location.hash))activatePage('smart-selection');setTimeout(()=>document.getElementById('splash')?.classList.add('hide'),1900);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

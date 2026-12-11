@@ -74,7 +74,7 @@ const smartSelection = (() => {
     }
 
     function setExports(enabled) {
-      for (const id of ['export','report-export']) get(id).disabled = !enabled;
+      for (const id of ['export','report-export','workbook']) get(id).disabled = !enabled;
     }
 
     function values() {
@@ -250,7 +250,7 @@ const smartSelection = (() => {
         return entry;
       });
       const distribution = [...byCity.values()].sort((a,b)=>b.count-a.count || nameOrder.compare(a.city,b.city) || nameOrder.compare(a.province,b.province));
-      current = {results,distribution,result,byCity};
+      current = {results,distribution,result,byCity,settings};
       chartPage = 0;
       companyPage = 0;
       resultPanel.hidden = false;
@@ -333,18 +333,62 @@ const smartSelection = (() => {
       get('report-next').disabled = (chartPage+1)*chartPageSize>=distribution.length;
     }
 
-    function renderProvinces() {
+    function provinceReport() {
       const {result,byCity} = current;
       const targets = new Map(result.targets);
       const capitals = new Map(result.cities.flatMap((city,index)=>city.capital ? [[city.province.key,index]] : []));
-      const body = get('province-rows');
-      body.replaceChildren();
-      for (const province of provinces) {
+      return provinces.map(province=>{
         const index = capitals.get(province.key);
         const selection = byCity.get(index);
+        return {...province,target:targets.get(index) ?? 0,extra:selection?.extra ?? 0,total:selection?.count ?? 0};
+      });
+    }
+
+    function renderProvinces() {
+      const body = get('province-rows');
+      body.replaceChildren();
+      for (const province of provinceReport()) {
         appendCells(body,[province.name,province.capital,format(province.population),format(province.area),
-          decimals.format(targets.get(index) ?? 0),format(selection?.extra ?? 0),format(selection?.count ?? 0)]);
+          decimals.format(province.target),format(province.extra),format(province.total)]);
       }
+    }
+
+    function cityStats(province,city) {
+      const locationKey = value => geography.key(value).replace(/[^\p{L}\p{N}]/gu,'');
+      return smartCityStatistics.find(locationKey(province),locationKey(city));
+    }
+
+    function workbookData() {
+      const {results,distribution,settings} = current;
+      const provinceLookup = new Map(provinces.map(p=>[p.key,p]));
+      const labels = new Map();
+      for (const city of distribution) labels.set(city.city,(labels.get(city.city) ?? 0)+1);
+      const enriched = results.map(row=>{
+        const stats = cityStats(row.province,row.city);
+        const hasPopulation = row.cityPopulation > 0;
+        const hasArea = row.cityArea > 0;
+        const phone = ascii(row.phone).trim();
+        return {...row,phone:/^[1-9]\d{9}$/.test(phone) ? '0'+phone : row.phone,
+          provincePopulation:provinceLookup.get(geography.key(row.province))?.population ?? null,
+          cityPopulation:hasPopulation ? row.cityPopulation : stats.population ?? null,
+          cityArea:hasArea ? row.cityArea : stats.area ?? null,
+          cityPopulationSource:hasPopulation ? 'فایل ورودی' : stats.population ? 'سرشماری ۱۳۹۵ · City Population' : '',
+          cityAreaSource:hasArea ? 'فایل ورودی' : stats.areaSource ?? ''
+        };
+      }).sort((a,b)=>b.sales-a.sales || nameOrder.compare(a.company,b.company) || nameOrder.compare(a.city,b.city));
+      const key = row => geography.key(row.province)+'|'+geography.key(row.city);
+      const summaries = new Map();
+      for (const row of enriched) {
+        const id=key(row);
+        const city=summaries.get(id) ?? {sales:0,population:null,area:null};
+        city.sales+=row.sales;
+        if (row.cityPopulationSource==='فایل ورودی' || city.population===null) city.population=row.cityPopulation;
+        if (row.cityAreaSource==='فایل ورودی' || city.area===null) city.area=row.cityArea;
+        summaries.set(id,city);
+      }
+      const cities = distribution.map(row=>({...row, ...summaries.get(key(row)),
+        label:labels.get(row.city)>1 ? row.city+' · '+row.province : row.city}));
+      return {companies:enriched,cities,provinces:provinceReport(),settings};
     }
 
     function renderCompanies() {
@@ -384,6 +428,21 @@ const smartSelection = (() => {
     get('prev').onclick = () => {companyPage--;renderCompanies();};
     get('next').onclick = () => {companyPage++;renderCompanies();};
 
+    get('workbook').onclick = () => {
+      if (!current?.results.length) return;
+      try {
+        const bytes = technoBrokerWorkbook.create(workbookData());
+        const blob = new Blob([bytes], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Techno-Broker-Company-Selection.xlsx';
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      } catch {
+        setStatus('فایل Excel ساخته نشد. دوباره تلاش کنید یا خروجی CSV را بگیرید.',true);
+      }
+    };
     get('export').onclick = () => {
       if (!current?.results.length) return;
       const headers = ['نام شرکت','نام مدیرعامل','شماره تماس','استان','شهر','وضعیت تماس','فروش ماهانه (دستگاه)','نوع انتخاب'];

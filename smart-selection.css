@@ -126,6 +126,8 @@
 #smart-selection summary { cursor: pointer; color: var(--blue); font-weight: 700; }
 #smart-selection .smart-method p { margin: 6px 0 0; line-height: 1.9; color: #536981; }
 #smart-selection a { color: var(--blue); }
+#smart-selection a.btn { text-decoration: none; }
+#smart-selection .smart-export-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 #smart-selection .smart-empty { justify-content: space-between; }
 #smart-selection .smart-empty h3, #smart-selection .smart-empty p { margin: 0; }
 #smart-selection .smart-empty h3 { font-size: 14px; }
